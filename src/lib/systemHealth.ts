@@ -21,6 +21,8 @@ const TABLES: { label: string; read: () => Promise<unknown> }[] = [
   { label: "Audit log", read: () => prisma.auditLog.findFirst({ select: { id: true } }) },
   { label: "Announcements", read: () => prisma.announcement.findFirst({ select: { id: true } }) },
   { label: "Transfer requests", read: () => prisma.transferRequest.findFirst({ select: { id: true } }) },
+  { label: "Booking pages", read: () => prisma.bookingPage.findFirst({ select: { id: true } }) },
+  { label: "Appointments", read: () => prisma.appointment.findFirst({ select: { id: true } }) },
   { label: "Problems", read: () => prisma.problemEvent.findFirst({ select: { id: true } }) },
   { label: "Settings", read: () => prisma.appSetting.findFirst() },
   { label: "Feature switches", read: () => prisma.featureFlag.findFirst() },

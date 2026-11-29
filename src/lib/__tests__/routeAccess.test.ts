@@ -22,7 +22,9 @@ function routes(dir: string): string[] {
   });
 }
 // Public or secret-protected on purpose.
-const PUBLIC = new Set(["auth/[...nextauth] *", "register POST", "setup/seed-admin GET", "cron/deadlines GET", "sign-in-methods GET", "problems POST"]);
+const PUBLIC = new Set(["auth/[...nextauth] *", "register POST", "setup/seed-admin GET", "cron/deadlines GET", "sign-in-methods GET", "problems POST",
+  // Client bookings: the public booking page and the client's own calendar file (that one needs a signed key, else 404).
+  "book/[slug] GET", "book/[slug] POST", "appointments/[id]/ics GET"]);
 const METHODS = ["GET", "POST", "PATCH", "PUT", "DELETE"];
 
 type Handler = { name: string; route: string; file: string; method: string; adminOnly: boolean };

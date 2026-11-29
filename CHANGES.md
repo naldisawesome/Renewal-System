@@ -1,3 +1,32 @@
+# Update 2026-11-30: client bookings and renewal invitations
+
+- **Bookings page for advisers** (new "Bookings" in the top bar). Set up your booking page once: your link
+  (`/book/your-name`), meeting name, how you'll meet, a note for clients, length, gap between meetings, minimum notice,
+  how far ahead, time zone and your hours for each weekday. You can switch it off any time ("Taking bookings").
+  Upcoming appointments are listed with Add to calendar and Cancel; afterwards each one asks "How did it go?"
+  (Done / No-show). Past and cancelled ones are folded away underneath.
+- **Public booking page** for clients (no sign-in): choose a day (7 at a time, Earlier / Later), choose a time,
+  enter name, email, optional phone and notes, confirm. The confirmation has "Add to my calendar". If someone else
+  takes the time first, the client is told and shown fresh times. When opened from a policy's link, the page shows
+  the policy number and renewal date, the portfolio name (Cactus or Blanket) and pre-fills the client's name.
+- **Client booking card on each policy.** Shows the next appointment. For the policy's adviser: **Send renewal
+  invitation** (fills in the client, policy, insurer, renewal date, the policy's own booking link and your name, then
+  opens it in your Gmail, another email app, or copies it) and **Copy link**. Preparing an invitation is recorded in
+  the policy history. Without a booking page yet, the card links to set one up.
+- **Linked to the policy:** each policy link is signed, so a booking from it is attached to that policy (shown on the
+  card, recorded in history, adviser notified). Links can't be edited to point at another policy, and a link for a
+  policy that has moved to another adviser books with no policy attached.
+- **Safety:** no double-booking (checked again at the moment of booking), minimum notice enforced on the server,
+  8 bookings per hour per connection, a hidden bot trap. Only the adviser (or a Super Admin) can change an appointment.
+- **Not yet:** clients aren't emailed automatically (no email service set up), and appointments don't go into Google
+  Calendar (each has an Add to calendar file). The invitation wording is a placeholder until the team's template arrives.
+- **Database: two new tables, `BookingPage` and `Appointment`** (approved by Reynald). Nothing existing was changed;
+  Vercel's build creates them automatically. System health checks both. New feature switch "Client bookings".
+- Tests: 219 (new `booking.test.ts` for times, time zones, signed links and invites; `bookingRoutes.test.ts` for
+  booking, double-booking, forged links, bots and who can change an appointment).
+
+---
+
 # Fix 2026-11-20: bug report confirmation shows the full task number
 
 After sending a bug report or request, the confirmation said "in the project tracker as RNL" without the number.

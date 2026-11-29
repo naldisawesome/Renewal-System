@@ -13,6 +13,10 @@ import { Feature } from "@/components/FeatureProvider";
 import { markStuck } from "@/lib/stuck";
 import ClientPolicies from "./ClientPolicies";
 import TransferCard from "./TransferCard";
+import BookingCard from "./BookingCard";
+import { DEFAULT_INVITE_BODY, DEFAULT_INVITE_SUBJECT, fillInvite } from "@/lib/booking";
+import { renewalToken } from "@/lib/bookingTokens";
+import { appUrl } from "@/lib/bookingServer";
 import TransferDecision from "@/app/admin/transfers/TransferDecision";
 import { isFeatureOn } from "@/lib/featureFlags";
 import { holdsSameClient } from "@/lib/transfers";
@@ -134,6 +138,35 @@ export default async function RenewalDetailPage({ params }: { params: { id: stri
     ["Underwriter", renewal.assignedUnderwriter?.name || <span className="text-slate-500 dark:text-slate-400">Not assigned</span>],
   ];
 
+  // Client booking: appointments for this policy, and the adviser's renewal invitation with this policy's link.
+  const bookingsOn = await isFeatureOn("bookings");
+  const isPolicyAdviser = isAdviser && renewal.assignedAdviserId === session.user.id;
+  const [appointments, myBookingPage] = bookingsOn
+    ? await Promise.all([
+        prisma.appointment.findMany({ where: { renewalId: renewal.id }, orderBy: { startsAt: "desc" }, take: 5, select: { id: true, startsAt: true, clientName: true, status: true } }),
+        isPolicyAdviser ? prisma.bookingPage.findUnique({ where: { userId: session.user.id }, select: { slug: true, active: true } }) : Promise.resolve(null),
+      ])
+    : [[], null];
+  const bookingLink = myBookingPage?.active ? `${appUrl()}/book/${myBookingPage.slug}?r=${renewalToken(renewal.id)}` : null;
+  const inviteValues = {
+    clientName: renewal.contactName || renewal.clientName,
+    policyNumber: renewal.policyNumber,
+    insurer: renewal.insurer || "your insurer",
+    renewalDate: renewal.renewalDate && renewal.renewalDate.getTime() !== 0 ? renewal.renewalDate.toLocaleDateString("en-NZ", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) : "soon",
+    bookingLink: bookingLink ?? "",
+    adviserName: session.user.name || "",
+  };
+  // Upcoming bookings first (soonest first), then past ones (latest first). A booking whose time has passed counts as done.
+  const nowMs = Date.now();
+  const upcomingAppts = appointments.filter((a) => a.status === "BOOKED" && a.startsAt.getTime() > nowMs).reverse();
+  const pastAppts = appointments.filter((a) => !(a.status === "BOOKED" && a.startsAt.getTime() > nowMs));
+  const apptRows = [...upcomingAppts, ...pastAppts].map((a) => ({
+    id: a.id,
+    startsAt: a.startsAt.toISOString(),
+    clientName: a.clientName,
+    status: a.status === "BOOKED" && a.startsAt.getTime() <= nowMs ? "COMPLETED" : a.status,
+  }));
+
   const transferCard = viewOnly ? (
               <TransferCard
                 renewalId={renewal.id}
@@ -245,6 +278,17 @@ export default async function RenewalDetailPage({ params }: { params: { id: stri
                 canEdit={isAdmin || isOwner}
                 todayKey={nzToday().toISOString().slice(0, 10)}
               /></Feature>
+            )}
+
+            {bookingsOn && (
+              <BookingCard
+                renewalId={renewal.id}
+                appointments={apptRows}
+                canInvite={isPolicyAdviser && !isClosed}
+                bookingLink={bookingLink}
+                setupNeeded={!bookingLink}
+                invite={bookingLink ? { to: renewal.contactEmail ?? "", subject: fillInvite(DEFAULT_INVITE_SUBJECT, inviteValues), body: fillInvite(DEFAULT_INVITE_BODY, inviteValues), from: session.user.email || "" } : null}
+              />
             )}
 
             {isClosed && (

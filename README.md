@@ -133,6 +133,22 @@ and are shown and treated exactly as Needs quote (no data was migrated).
   status changes, notes, follow-ups) and the agent can look renewals up read-only. Off until set up in Vercel with
   `AI_AGENT_WEBHOOK_URL`, `AI_AGENT_SECRET` (optional), `AI_AGENT_EVENTS` (optional) and `AI_AGENT_API_KEY`. The
   page has the setup details for IT and a test button. Code: `src/lib/agent.ts`, `src/app/api/agent/`.
+- **Client bookings.** Each adviser sets up their own booking page under **Bookings** (top bar): the link name
+  (`/book/<name>`), meeting name, how they'll meet, a note for clients, length (15–60 minutes), gap between meetings,
+  minimum notice, how far ahead, time zone, and their hours for each weekday. Clients open the link with no sign-in,
+  pick a day and time (7 days at a time), give their name, email and optional phone and notes, and get a confirmation
+  with an "Add to my calendar" file. On every open policy they hold, the adviser has a **Client booking** card with
+  **Send renewal invitation**: it fills in the invitation (client name, policy number, insurer, renewal date, this
+  policy's booking link, adviser name) and opens it in the adviser's own Gmail (or another email app, or copy), so it
+  comes from their real address. Each policy link is signed, so a booking made from it is tied to that policy: it
+  shows on the policy, is recorded in its history, and notifies the adviser. The Bookings page lists upcoming
+  appointments (Add to calendar, Cancel) and asks "How did it go?" afterwards (Done / No-show). Times can't be
+  double-booked, bookings need the minimum notice, and the public page is rate-limited with a hidden bot trap. Clients
+  aren't emailed automatically (no email service yet); cancelling tells the adviser to let the client know. The
+  invitation wording is a placeholder until the team's template is added (`DEFAULT_INVITE_SUBJECT` /
+  `DEFAULT_INVITE_BODY` in `src/lib/booking.ts`). Feature switch: "Client bookings". Code: `src/lib/booking.ts`,
+  `src/lib/bookingTokens.ts`, `src/lib/bookingServer.ts`, `src/app/book/`, `src/app/workspace/bookings/`,
+  `src/app/api/book/`, `src/app/api/appointments/`, `src/app/renewals/[id]/BookingCard.tsx`.
 - **Report a bug or request a change.** The bug icon in the top bar (everyone) opens a short form: something's
   wrong or I'd like a change, a title, what happened, optional expected result and steps, and how urgent it is. It's
   filed straight into the project management system (Not-Jira-System) as a task in the **RNL** project: bugs as Bug

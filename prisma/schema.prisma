@@ -109,6 +109,8 @@ model User {
   problems             ProblemEvent[]
   savedViews           SavedView[]
   transferRequests     TransferRequest[]     @relation("TransferRequester")
+  bookingPage          BookingPage?
+  appointments         Appointment[]
   transferDecisions    TransferRequest[]     @relation("TransferDecider")
 
   @@index([role])
@@ -274,6 +276,7 @@ model Renewal {
   history          RenewalHistoryEntry[]
   statusChanges    StatusChange[]
   transferRequests TransferRequest[]
+  appointments  Appointment[]
 
   @@index([policyNumber, renewalDate, company, bookType])
   @@index([company, bookType])
@@ -427,4 +430,52 @@ model TransferRequest {
   @@index([status, createdAt])
   @@index([renewalId, status])
   @@index([requestedById, status])
+}
+
+// An adviser's booking page: the link clients use to book a renewal review, and when they're free.
+// Added 2026-11-30; nothing else in the database changed.
+model BookingPage {
+  id            String   @id @default(cuid())
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId        String   @unique
+  // The end of the link: /book/<slug>
+  slug          String   @unique
+  active        Boolean  @default(true)
+  title         String   @default("Renewal review")
+  intro         String?  @db.Text
+  // How the meeting happens, shown to the client: phone, video link, office address.
+  meetingDetails String? @db.Text
+  durationMins  Int      @default(30)
+  bufferMins    Int      @default(0)
+  minNoticeHours Int     @default(24)
+  maxDaysAhead  Int      @default(30)
+  timezone      String   @default("Pacific/Auckland")
+  // Weekly hours: [{ "day": 1, "start": "09:00", "end": "17:00" }, ...] with day 0 = Sunday.
+  hours         Json
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+// A client's booked appointment with an adviser, usually about one renewal.
+model Appointment {
+  id          String    @id @default(cuid())
+  adviser     User      @relation(fields: [adviserId], references: [id], onDelete: Cascade)
+  adviserId   String
+  renewal     Renewal?  @relation(fields: [renewalId], references: [id], onDelete: SetNull)
+  renewalId   String?
+  clientName  String
+  clientEmail String
+  clientPhone String?
+  notes       String?   @db.Text
+  startsAt    DateTime
+  endsAt      DateTime
+  // BOOKED, CANCELLED, COMPLETED or NO_SHOW
+  status      String    @default("BOOKED")
+  cancelledAt DateTime?
+  cancelledBy String?   // "client" or the staff member's name
+  createdAt   DateTime  @default(now())
+
+  @@index([adviserId, startsAt])
+  @@index([renewalId])
+  @@index([status, startsAt])
 }

@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
 import { HomeIcon, ChartIcon, ListIcon, ShuffleIcon, UploadIcon, UsersIcon, ClipboardIcon,
-  SettingsIcon, FolderIcon, MessageIcon, ShieldIcon, RefreshIcon, ShuffleIcon as TransferIcon } from "./icons";
+  SettingsIcon, FolderIcon, MessageIcon, ShieldIcon, RefreshIcon, ShuffleIcon as TransferIcon, CalendarIcon } from "./icons";
 
 /*
  * What each role can reach. The app frame (AppShell) shows these in the top bar on desktop and in a menu sheet
@@ -52,6 +52,7 @@ export function navFor(role: Role, showExtras = false, owner = false): NavItem[]
   const items: NavItem[] = [{ href: "/workspace", label: "My renewals", icon: FolderIcon, exact: true }];
   items.push({ href: "/workspace/board", label: "Board", icon: ClipboardIcon, features: ["board"] });
   if (role === "ADVISER") items.push({ href: "/workspace/dashboard", label: "My dashboard", icon: ChartIcon, features: ["dashboard"] });
+  if (role === "ADVISER") items.push({ href: "/workspace/bookings", label: "Bookings", icon: CalendarIcon, features: ["bookings"] });
   return items;
 }
 
