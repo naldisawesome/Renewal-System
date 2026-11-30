@@ -79,6 +79,10 @@ model User {
   // first used. A person signs in with Google only with their own company account.
   googleSub          String?
   googleLinkedAt     DateTime?
+  // Presence (added 2026-12-01): when the system was last open for this person, and when they last clicked or
+  // typed. Online = open and used in the last 15 minutes; Idle = open but no activity for 15+ minutes.
+  lastSeenAt         DateTime?
+  lastActiveAt       DateTime?
   // Morning email with what's due, overdue and waiting (each person can turn it off).
   emailDigest        Boolean    @default(true)
   // Which tiles this person chose for the top of My renewals (a JSON list of ids, see lib/widgets.ts).

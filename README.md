@@ -149,6 +149,11 @@ and are shown and treated exactly as Needs quote (no data was migrated).
   `DEFAULT_INVITE_BODY` in `src/lib/booking.ts`). Feature switch: "Client bookings". Code: `src/lib/booking.ts`,
   `src/lib/bookingTokens.ts`, `src/lib/bookingServer.ts`, `src/app/book/`, `src/app/workspace/bookings/`,
   `src/app/api/book/`, `src/app/api/appointments/`, `src/app/renewals/[id]/BookingCard.tsx`.
+- **Who's online (Users page, Super Admins).** An Online column and a dot on each avatar: **Online** (green) =
+  the system is open and they've clicked, typed or scrolled in the last 15 minutes; **Idle** (amber, "Idle for 27
+  min") = open but untouched for 15+ minutes; **Offline** = closed or the computer is asleep (no heartbeat for 3
+  minutes), with "Last seen 2 h ago". Each open tab sends a small heartbeat once a minute (`/api/presence`), and the
+  Users page refreshes itself every minute. Code: `src/lib/presence.ts`, `src/components/PresenceBeat.tsx`.
 - **Report a bug or request a change.** The bug icon in the top bar (everyone) opens a short form: something's
   wrong or I'd like a change, a title, what happened, optional expected result and steps, and how urgent it is. It's
   filed straight into the project management system (Not-Jira-System) as a task in the **RNL** project: bugs as Bug

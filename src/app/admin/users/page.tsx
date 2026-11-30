@@ -4,6 +4,8 @@ import UserRow from "./UserRow";
 import AddUserForm from "./AddUserForm";
 import SignInSettings from "./SignInSettings";
 import RestoreButton from "./RestoreButton";
+import LiveRefresh from "./LiveRefresh";
+import { presenceOf } from "@/lib/presence";
 import { DELETE_UNDO_MS, purgeExpiredDeletedUsers } from "@/lib/userPurge";
 import { allowedDomains, googleConfigured, passwordLoginEnabled } from "@/lib/signInMethods";
 
@@ -34,6 +36,8 @@ export default async function UsersPage() {
       showExtras: true,
       avatarUrl: true,
       googleLinkedAt: true,
+      lastSeenAt: true,
+      lastActiveAt: true,
       createdAt: true,
       _count: { select: { assignedRenewals: true, underwrittenRenewals: true } },
     },
@@ -52,7 +56,8 @@ export default async function UsersPage() {
         <th>Name</th>
         <th>Role</th>
         <th>Status</th>
-        <th className="text-right">Assigned</th>
+        <th>Online</th>
+        <th className="!text-right">Assigned</th>
         <th className="w-40"><span className="sr-only">Actions</span></th>
       </tr>
     </thead>
@@ -60,6 +65,8 @@ export default async function UsersPage() {
 
   return (
     <main className="page" style={{ maxWidth: 1100 }}>
+      {/* Keeps the Online column current without reloading. */}
+      <LiveRefresh everyMs={60000} />
       <header className="page-head">
         <div>
           <h1 className="page-title">Users</h1>
@@ -89,7 +96,7 @@ export default async function UsersPage() {
               {head}
               <tbody>
                 {pending.map((u) => (
-                  <UserRow key={u.id} user={u} currentUserId={session.user.id} />
+                  <UserRow key={u.id} user={u} presence={presenceOf(u.lastSeenAt, u.lastActiveAt)} currentUserId={session.user.id} />
                 ))}
               </tbody>
             </table>
@@ -106,7 +113,7 @@ export default async function UsersPage() {
             {head}
             <tbody>
               {others.map((u) => (
-                <UserRow key={u.id} user={u} currentUserId={session.user.id} />
+                <UserRow key={u.id} user={u} presence={presenceOf(u.lastSeenAt, u.lastActiveAt)} currentUserId={session.user.id} />
               ))}
             </tbody>
           </table>

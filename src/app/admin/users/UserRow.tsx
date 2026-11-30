@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Spinner from "@/components/Spinner";
 import { CloseIcon } from "@/components/icons";
+import type { Presence } from "@/lib/presence";
 
 type UserRowData = {
   id: string;
@@ -28,6 +29,7 @@ const STATUS_STYLES: Record<string, string> = {
   SUSPENDED: "bg-[#f8e9e6] text-[#a33a2c] dark:bg-[#311c19] dark:text-[#eda499]",
 };
 const STATUS_LABELS: Record<string, string> = { PENDING: "Waiting for approval", ACTIVE: "Active", SUSPENDED: "Suspended" };
+const PRESENCE_DOT: Record<string, string> = { online: "bg-[#1f9d6b]", idle: "bg-[#d99a1e]", offline: "bg-slate-300 dark:bg-slate-600" };
 const ROLE_LABELS: Record<string, string> = {
   SUPER_ADMIN: "Super Admin",
   ADVISER: "Adviser",
@@ -38,7 +40,9 @@ const ROLE_LABELS: Record<string, string> = {
 export default function UserRow({
   user,
   currentUserId,
+  presence,
 }: {
+  presence?: Presence;
   user: UserRowData;
   currentUserId: string;
 }) {
@@ -159,13 +163,18 @@ export default function UserRow({
     <tr>
       <td>
         <div className="flex items-center gap-3">
-          {user.avatarUrl ? (
-            <img src={user.avatarUrl} alt="" className="h-8 w-8 shrink-0 rounded-full object-cover" />
-          ) : (
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-[0.8125rem] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-              {initial}
-            </span>
-          )}
+          <span className="relative shrink-0">
+            {user.avatarUrl ? (
+              <img src={user.avatarUrl} alt="" className="h-8 w-8 rounded-full object-cover" />
+            ) : (
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-[0.8125rem] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                {initial}
+              </span>
+            )}
+            {presence && presence.state !== "offline" && (
+              <span aria-hidden className={`absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full ring-2 ring-white dark:ring-slate-900 ${PRESENCE_DOT[presence.state]}`} />
+            )}
+          </span>
           <div className="min-w-0">
             <div className="truncate text-[0.875rem] font-medium text-slate-900 dark:text-slate-100">
               {user.name}
@@ -182,6 +191,19 @@ export default function UserRow({
       <td className="whitespace-nowrap">
         <span className={`badge badge-dot ${STATUS_STYLES[user.status]}`}>{STATUS_LABELS[user.status]}</span>
         {user.mustChangePassword && <span className="ml-2 text-[0.75rem] text-slate-500">Awaiting first sign-in</span>}
+      </td>
+      <td className="whitespace-nowrap">
+        {presence && user.status === "ACTIVE" ? (
+          <span title={presence.detail}>
+            <span className="flex items-center gap-2 text-[0.875rem] text-slate-900 dark:text-slate-100">
+              <span aria-hidden className={`h-2 w-2 rounded-full ${PRESENCE_DOT[presence.state]}`} />
+              {presence.label}
+            </span>
+            {presence.state !== "online" && <span className="block pl-4 text-[0.75rem] text-slate-500">{presence.detail}</span>}
+          </span>
+        ) : (
+          <span className="text-slate-400">—</span>
+        )}
       </td>
       <td className="num text-right">{user._count.assignedRenewals + (user._count.underwrittenRenewals ?? 0)}</td>
       <td className="whitespace-nowrap text-right">

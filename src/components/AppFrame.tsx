@@ -1,5 +1,6 @@
 import AppShell from "@/components/AppShell";
 import AnnouncementBanner from "@/components/AnnouncementBanner";
+import PresenceBeat from "@/components/PresenceBeat";
 import { FeatureProvider } from "@/components/FeatureProvider";
 import { isOwner, offKeys } from "@/lib/featureFlags";
 
@@ -15,6 +16,7 @@ export default async function AppFrame({
   return (
     <FeatureProvider off={owner ? [] : off}>
       <AppShell role={user.role} name={user.name} email={user.email} off={off} owner={owner}>
+        <PresenceBeat />
         {!off.includes("announcements") && <AnnouncementBanner />}
         {children}
       </AppShell>

@@ -1,3 +1,19 @@
+# Update 2026-12-01: see who's online on the Users page
+
+- New **Online** column on Settings → Users (Super Admins only), and a dot on each person's avatar:
+  - **Online** (green): the system is open and they've clicked, typed or scrolled in the last 15 minutes.
+  - **Idle** (amber): open but no activity for 15 minutes or more, e.g. "Idle for 27 min".
+  - **Offline**: the system is closed or their computer is asleep, e.g. "Last seen 2 h ago" or "Not seen yet".
+- How it works: every open tab quietly tells the server once a minute that it's open, and whether there was any
+  activity since the last minute. Three missed minutes means offline. The Users page updates itself every minute.
+- Fix: the "Assigned" heading on the Users page now lines up with its numbers.
+- **Database: two new fields on users, `lastSeenAt` and `lastActiveAt`** (approved by Reynald). Both start empty and
+  fill in as people use the system; nothing existing changed. They're written without touching the user's
+  "updated" time.
+- Tests: 225 (new `presence.test.ts`).
+
+---
+
 # Update 2026-11-30: client bookings and renewal invitations
 
 - **Bookings page for advisers** (new "Bookings" in the top bar). Set up your booking page once: your link
