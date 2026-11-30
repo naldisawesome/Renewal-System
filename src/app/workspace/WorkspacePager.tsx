@@ -6,11 +6,14 @@ export default function WorkspacePager({
   pageSize,
   total,
   params,
+  basePath = "/workspace",
 }: {
   page: number;
   pageSize: number;
   total: number;
   params: { [key: string]: string | undefined };
+  /** The page the links go to (My renewals by default). */
+  basePath?: string;
 }) {
   const pages = Math.max(1, Math.ceil(total / pageSize));
   if (total === 0) return null;
@@ -19,7 +22,7 @@ export default function WorkspacePager({
     for (const [k, v] of Object.entries(params)) if (v && k !== "page") usp.set(k, v);
     if (p > 1) usp.set("page", String(p));
     const s = usp.toString();
-    return s ? `/workspace?${s}` : "/workspace";
+    return s ? `${basePath}?${s}` : basePath;
   };
   // First, last, and two either side of the current page.
   const nums = Array.from(new Set([1, pages, page - 2, page - 1, page, page + 1, page + 2]))

@@ -305,7 +305,12 @@ terminal instead of a browser.
 1. **Upload** — pick Company + Book, upload the file, check the preview, then save.
 2. **Users** — approve anyone who has signed in and is waiting on you.
 3. **Renewals** — filter, select renewals, choose who in "Assign to…" (or share them evenly) and click Assign.
-4. **Board** and **Insights** — the pipeline at a glance, and the forecast and reports.
+4. **Board** and **Insights** — the pipeline at a glance, and the forecast and reports. **Insights → By adviser**
+   lists every adviser side by side (policies, still open, overdue, forecasted sales with a bar, secured/renewed
+   and its %), with "Not assigned" last. Choose a name (or the Adviser filter) to see that adviser's figures,
+   forecast by renewal month, where their policies stand, and their policies, 50 at a time, soonest renewal first,
+   each linking to the policy. "Open in Renewals" opens the same list in Renewals for exporting or reassigning.
+   The month and date filters apply to everything on the page.
 5. **Transfer requests** (Settings) — approve or decline advisers' requests to take over a client's policy.
 
 **As an adviser:**

@@ -1,3 +1,18 @@
+# Update 2026-12-01: Insights by adviser
+
+- New **By adviser** tab in Insights for managers checking their team.
+  - **Team overview:** each active adviser's policies, still open, overdue and open, forecasted sales (with a bar
+    to compare at a glance) and secured/renewed with its %. Sorted by forecast; "Not assigned" is last, and
+    former advisers who still hold renewals are shown as "(inactive)".
+  - **One adviser** (select a name, or use the Adviser filter): forecasted sales, policies, secured/renewed,
+    overdue and still open; forecast by renewal month; where their policies stand; and their policies (client,
+    policy number, insurer, portfolio, renewal date with "overdue" / "due in", status, invoice total), 50 per page,
+    soonest first, each opening the policy. "Back to the team" and "Open in Renewals" (to export or reassign).
+  - The month and date filters apply to everything on the page.
+- No database changes. Super Admins only, under the existing "Dashboards" switch.
+
+---
+
 # Update 2026-12-01: see who's online on the Users page
 
 - New **Online** column on Settings → Users (Super Admins only), and a dot on each person's avatar:
