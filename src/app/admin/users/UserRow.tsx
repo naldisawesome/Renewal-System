@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import Spinner from "@/components/Spinner";
 import { CloseIcon } from "@/components/icons";
 import type { Presence } from "@/lib/presence";
+import { TEAMS, TEAM_LABELS, cleanTeams, type TeamKey } from "@/lib/teams";
 
 type UserRowData = {
   id: string;
@@ -13,7 +14,9 @@ type UserRowData = {
   lastName: string;
   name: string;
   email: string;
-  role: "SUPER_ADMIN" | "ADVISER" | "POLICY_SERVICE_ASSOCIATE" | "UNDERWRITER";
+  role: "SUPER_ADMIN" | "ADVISER" | "POLICY_SERVICE_ASSOCIATE" | "UNDERWRITER" | "MANAGER";
+  teams?: string[];
+  managesTeams?: string[];
   status: "PENDING" | "ACTIVE" | "SUSPENDED";
   mustChangePassword: boolean;
   showExtras?: boolean;
@@ -35,6 +38,7 @@ const ROLE_LABELS: Record<string, string> = {
   ADVISER: "Adviser",
   UNDERWRITER: "Underwriter",
   POLICY_SERVICE_ASSOCIATE: "Policy Service Associate",
+  MANAGER: "Manager",
 };
 
 export default function UserRow({
@@ -55,6 +59,8 @@ export default function UserRow({
   const [email, setEmail] = useState(user.email);
   const [role, setRole] = useState(user.role);
   const [showExtras, setShowExtras] = useState(!!user.showExtras);
+  const [teams, setTeams] = useState<TeamKey[]>(cleanTeams(user.teams ?? []));
+  const [manages, setManages] = useState<TeamKey[]>(cleanTeams(user.managesTeams ?? []));
 
   const canChangeStatus =
     user.role !== "SUPER_ADMIN" && user.status !== "PENDING" && user.id !== currentUserId;
@@ -66,6 +72,8 @@ export default function UserRow({
     setEmail(user.email);
     setRole(user.role);
     setShowExtras(!!user.showExtras);
+    setTeams(cleanTeams(user.teams ?? []));
+    setManages(cleanTeams(user.managesTeams ?? []));
     setError(null);
     setEditOpen(true);
   }
@@ -123,7 +131,7 @@ export default function UserRow({
     const res = await fetch(`/api/users/${user.id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ role }),
+      body: JSON.stringify({ role, teams, ...(role === "MANAGER" ? { managesTeams: manages } : {}) }),
     });
     const data = await res.json();
     setLoading(false);
@@ -188,6 +196,9 @@ export default function UserRow({
         </div>
       </td>
       <td className="whitespace-nowrap">{ROLE_LABELS[user.role]}</td>
+      <td>
+        <TeamChips teams={user.role === "MANAGER" ? user.managesTeams ?? [] : user.teams ?? []} manager={user.role === "MANAGER"} />
+      </td>
       <td className="whitespace-nowrap">
         <span className={`badge badge-dot ${STATUS_STYLES[user.status]}`}>{STATUS_LABELS[user.status]}</span>
         {user.mustChangePassword && <span className="ml-2 text-[0.75rem] text-slate-500">Awaiting first sign-in</span>}
@@ -280,9 +291,26 @@ export default function UserRow({
                   <option value="ADVISER">Adviser</option>
                   <option value="UNDERWRITER">Underwriter</option>
                   <option value="POLICY_SERVICE_ASSOCIATE">Policy Service Associate</option>
+                  <option value="MANAGER">Manager</option>
                   <option value="SUPER_ADMIN">Super Admin</option>
                 </select>
               </div>
+
+              {role === "MANAGER" ? (
+                <TeamPicker
+                  legend="Manages"
+                  hint="They'll see these teams' advisers, policies and forecasted sales, view only."
+                  value={manages}
+                  onChange={setManages}
+                />
+              ) : role === "ADVISER" ? (
+                <TeamPicker
+                  legend="Team"
+                  hint="An adviser can be in both teams. Their policies show in each team's view."
+                  value={teams}
+                  onChange={setTeams}
+                />
+              ) : null}
 
               <div className="flex gap-2">
                 <button type="submit" disabled={loading} className="btn-primary text-sm flex-1">
@@ -332,5 +360,55 @@ export default function UserRow({
       )}
       </td>
     </tr>
+  );
+}
+
+/** The team(s) shown in the Users list. Managers' teams read "Manages …". */
+function TeamChips({ teams, manager }: { teams: string[]; manager: boolean }) {
+  const list = cleanTeams(teams);
+  if (!list.length) return <span className="text-slate-400">—</span>;
+  return (
+    <span className="flex flex-wrap items-center gap-1.5">
+      {manager && <span className="text-[0.75rem] text-slate-500">Manages</span>}
+      {list.map((t) => (
+        <span
+          key={t}
+          className={`badge ${t === "DOMESTIC" ? "bg-[#e8f0fb] text-[#24508f] dark:bg-[#17243a] dark:text-[#9dbdf0]" : "bg-[#f3ecfa] text-[#6a3f99] dark:bg-[#271c33] dark:text-[#c9a8ef]"}`}
+        >
+          {TEAM_LABELS[t]}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/** Two tick boxes, Domestic and Commercial. */
+function TeamPicker({ legend, hint, value, onChange }: { legend: string; hint: string; value: TeamKey[]; onChange: (v: TeamKey[]) => void }) {
+  return (
+    <fieldset>
+      <legend className="label">{legend}</legend>
+      <div className="flex gap-2">
+        {TEAMS.map((t) => {
+          const on = value.includes(t);
+          return (
+            <label
+              key={t}
+              className={`flex min-h-[44px] flex-1 cursor-pointer items-center gap-2.5 rounded-lg border px-3 text-[0.875rem] transition-colors ${
+                on ? "border-brand-600 bg-brand-50 text-slate-900 dark:border-brand-400 dark:bg-brand-900/40 dark:text-slate-50" : "border-slate-300 text-slate-700 hover:border-slate-400 dark:border-slate-700 dark:text-slate-300"
+              }`}
+            >
+              <input
+                type="checkbox"
+                className="h-4 w-4 accent-brand-600"
+                checked={on}
+                onChange={() => onChange(cleanTeams(on ? value.filter((x) => x !== t) : [...value, t]))}
+              />
+              {TEAM_LABELS[t]}
+            </label>
+          );
+        })}
+      </div>
+      <p className="mt-1.5 text-[0.8125rem] text-slate-500">{hint}</p>
+    </fieldset>
   );
 }

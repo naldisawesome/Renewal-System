@@ -1,3 +1,28 @@
+# Update 2026-12-03: teams and a Manager view (Domestic / Commercial)
+
+- **Teams.** Settings → Users → Edit now has Domestic and Commercial tick boxes. An adviser can be in one team, both,
+  or none. The Users list has a new **Team** column.
+- **New Manager role.** Pick "Manager" as the role and tick which team(s) they manage. A manager's menu has one page,
+  **My team**:
+  - The team's forecasted sales, policies (and how many advisers), secured/renewed with its %, and overdue and still
+    open.
+  - Each adviser side by side (policies, still open, overdue, forecast with a bar, secured %), with the same month,
+    date and adviser filters as Insights.
+  - Select a name to see that adviser's figures, forecast by month, where their policies stand and their policies.
+  - A Domestic / Commercial switch when they manage both teams. With no team set yet, the page says to ask a Super
+    Admin.
+  - Their team's policies open **view only**. Find a renewal only finds their team's policies. Managers can't reach
+    the admin pages or My renewals.
+- **Insights → By adviser** (Super Admins) has an Everyone / Domestic team / Commercial team filter.
+- Changing teams is recorded in the Audit log ("Teams changed"). Changing someone to Manager signs them out once, so
+  the new access applies straight away (as for any role change).
+- The By adviser views were moved into `src/components/insights/AdviserViews.tsx` so My team and Insights share them.
+- **Database (approved by Reynald):** new role value `MANAGER`, new type `Team` (DOMESTIC, COMMERCIAL), and two new
+  fields on users, `teams` and `managesTeams`, both starting empty. Nothing existing changed.
+- Tests: 231 (new `teams.test.ts`).
+
+---
+
 # Update 2026-12-01: Insights by adviser
 
 - New **By adviser** tab in Insights for managers checking their team.

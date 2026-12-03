@@ -8,12 +8,13 @@ import SettingsModal from "./SettingsModal";
 import { LogoutIcon, SettingsIcon, UserIcon } from "./icons";
 import { useMyAvatar } from "@/lib/myAvatar";
 
-type Role = "SUPER_ADMIN" | "ADVISER" | "POLICY_SERVICE_ASSOCIATE" | "UNDERWRITER";
+type Role = "SUPER_ADMIN" | "ADVISER" | "POLICY_SERVICE_ASSOCIATE" | "UNDERWRITER" | "MANAGER";
 
 const ROLE_LABELS: Record<Role, string> = {
   SUPER_ADMIN: "Super Admin",
   ADVISER: "Adviser",
   POLICY_SERVICE_ASSOCIATE: "Policy Service Associate",
+  MANAGER: "Manager",
   UNDERWRITER: "Underwriter",
 };
 

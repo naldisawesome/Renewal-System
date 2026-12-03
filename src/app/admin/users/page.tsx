@@ -34,6 +34,8 @@ export default async function UsersPage() {
       status: true,
       mustChangePassword: true,
       showExtras: true,
+      teams: true,
+      managesTeams: true,
       avatarUrl: true,
       googleLinkedAt: true,
       lastSeenAt: true,
@@ -55,6 +57,7 @@ export default async function UsersPage() {
       <tr>
         <th>Name</th>
         <th>Role</th>
+        <th>Team</th>
         <th>Status</th>
         <th>Online</th>
         <th className="!text-right">Assigned</th>

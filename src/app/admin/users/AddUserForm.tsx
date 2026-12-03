@@ -17,7 +17,7 @@ export default function AddUserForm() {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
-  const [role, setRole] = useState<"ADVISER" | "SUPER_ADMIN" | "POLICY_SERVICE_ASSOCIATE" | "UNDERWRITER">("ADVISER");
+  const [role, setRole] = useState<"ADVISER" | "SUPER_ADMIN" | "POLICY_SERVICE_ASSOCIATE" | "UNDERWRITER" | "MANAGER">("ADVISER");
   const [password, setPassword] = useState(generatePassword());
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -149,6 +149,7 @@ export default function AddUserForm() {
                     <option value="ADVISER">Adviser</option>
                     <option value="UNDERWRITER">Underwriter</option>
                     <option value="POLICY_SERVICE_ASSOCIATE">Policy Service Associate</option>
+                    <option value="MANAGER">Manager</option>
                     <option value="SUPER_ADMIN">Super Admin</option>
                   </select>
                 </div>

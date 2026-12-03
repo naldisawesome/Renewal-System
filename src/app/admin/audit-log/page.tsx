@@ -8,6 +8,7 @@ const ROLE_LABELS: Record<string, string> = {
   SUPER_ADMIN: "Super Admin",
   ADVISER: "Adviser",
   POLICY_SERVICE_ASSOCIATE: "Policy Service Associate",
+  MANAGER: "Manager",
   UNDERWRITER: "Underwriter",
 };
 
@@ -15,6 +16,7 @@ const ACTION_LABELS: Record<string, string> = {
   USER_CREATED: "Account created",
   USER_UPDATED: "Details changed",
   USER_ROLE_CHANGED: "Role changed",
+  USER_TEAMS_CHANGED: "Teams changed",
   USER_SUSPENDED: "Suspended",
   USER_ACTIVATED: "Reactivated",
   USER_APPROVED: "Approved",
@@ -58,6 +60,7 @@ const ACTION_TONE: Record<string, string> = {
   USER_CREATED: TONE.ok,
   USER_UPDATED: TONE.info,
   USER_ROLE_CHANGED: TONE.info,
+  USER_TEAMS_CHANGED: TONE.info,
   USER_SUSPENDED: TONE.bad,
   USER_ACTIVATED: TONE.ok,
   USER_APPROVED: TONE.ok,
@@ -96,6 +99,10 @@ function parseMetadata(raw: string | null): Record<string, any> {
 
 function describe(action: string, raw: string | null): string {
   const m = parseMetadata(raw);
+  if (action === "USER_TEAMS_CHANGED") {
+    const names = (l: string[] | undefined) => (l && l.length ? l.map((t) => (t === "DOMESTIC" ? "Domestic" : "Commercial")).join(", ") : "none");
+    return `In: ${names(m.teams)}${m.managesTeams?.length ? `. Manages: ${names(m.managesTeams)}` : ""}`;
+  }
   if (action === "USER_ROLE_CHANGED") return `${ROLE_LABELS[m.from] || m.from} to ${ROLE_LABELS[m.to] || m.to}`;
   if (action === "UPLOAD_COMPLETED") return `${m.fileName ?? "File"}: ${m.newCount ?? 0} new, ${m.updatedCount ?? 0} updated (${m.company === "BLANKET" ? "Blanket" : "Cactus"})`;
   if (action === "RENEWAL_DELETED" || action === "RENEWAL_CREATED") return [m.clientName, m.policyNumber].filter(Boolean).join(", ");

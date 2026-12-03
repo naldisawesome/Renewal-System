@@ -13,6 +13,14 @@ enum Role {
   ADVISER
   POLICY_SERVICE_ASSOCIATE
   UNDERWRITER
+  // Sees their team's advisers, policies and forecast, view only (added 2026-12-03).
+  MANAGER
+}
+
+// Sales teams. An adviser can be in both; a manager can manage one or both (added 2026-12-03).
+enum Team {
+  DOMESTIC
+  COMMERCIAL
 }
 
 enum UserStatus {
@@ -91,6 +99,10 @@ model User {
   // Advisers/underwriters see only Today, All my renewals and Help by default. A Super Admin can switch on the
   // extra pages (board, dashboard, tile picker) per person.
   showExtras         Boolean    @default(false)
+  // Teams (added 2026-12-03): which sales teams this person is in (advisers, can be both), and for a Manager,
+  // which teams they look after. Both start empty.
+  teams              Team[]     @default([])
+  managesTeams       Team[]     @default([])
   // Soft delete: "deleting" a user from the Users page sets this instead of
   // removing the row, so audit history / comments / history entries that
   // reference them keep working. Deleted users are also flipped to

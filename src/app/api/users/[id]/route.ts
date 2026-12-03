@@ -4,6 +4,7 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { updateUserSchema } from "@/lib/validation";
 import { logAudit } from "@/lib/audit";
+import { cleanTeams } from "@/lib/teams";
 
 export async function PATCH(req: Request, { params }: { params: { id: string } }) {
   const session = await getServerSession(authOptions);
@@ -26,6 +27,9 @@ export async function PATCH(req: Request, { params }: { params: { id: string } }
   }
 
   const { role, showExtras } = parsed.data;
+  const teams = parsed.data.teams ? cleanTeams(parsed.data.teams) : undefined;
+  // Only a Manager manages teams; changing someone to another role clears it.
+  const managesTeams = role === "MANAGER" ? (parsed.data.managesTeams ? cleanTeams(parsed.data.managesTeams) : undefined) : [];
   // Name and email come from Google sign-in and can't be edited.
   const changesIdentity =
     (parsed.data.firstName !== undefined && parsed.data.firstName !== target.firstName) ||
@@ -56,9 +60,17 @@ export async function PATCH(req: Request, { params }: { params: { id: string } }
   const user = await prisma.user.update({
     where: { id: params.id },
     // A role change ends their current sessions, so the new permissions apply immediately.
-    data: { role, ...(showExtras !== undefined ? { showExtras } : {}), ...(role !== target.role ? { sessionVersion: { increment: 1 } } : {}) },
+    data: { role, ...(showExtras !== undefined ? { showExtras } : {}), ...(teams ? { teams } : {}), managesTeams: managesTeams ?? target.managesTeams, ...(role !== target.role ? { sessionVersion: { increment: 1 } } : {}) },
     select: { id: true, firstName: true, lastName: true, name: true, email: true, role: true, status: true },
   });
+
+  const same = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every((x) => b.includes(x));
+  if ((teams && !same(teams, target.teams)) || (managesTeams && !same(managesTeams, target.managesTeams))) {
+    await logAudit(session.user.id, "USER_TEAMS_CHANGED", target.id, {
+      teams: teams ?? target.teams,
+      managesTeams: managesTeams ?? target.managesTeams,
+    });
+  }
 
   if (role !== target.role) {
     await logAudit(session.user.id, "USER_ROLE_CHANGED", target.id, {

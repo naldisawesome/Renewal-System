@@ -13,6 +13,7 @@ export async function requireSession() {
 export function defaultRouteFor(role: Role) {
   if (role === "SUPER_ADMIN") return "/admin";
   if (role === "POLICY_SERVICE_ASSOCIATE") return "/admin/renewals";
+  if (role === "MANAGER") return "/team";
   return "/workspace";
 }
 
@@ -28,5 +29,12 @@ export async function requireAdminOrPSA() {
   if (session.user.role !== "SUPER_ADMIN" && session.user.role !== "POLICY_SERVICE_ASSOCIATE") {
     redirect(defaultRouteFor(session.user.role));
   }
+  return session;
+}
+
+/** My team is for Managers only. */
+export async function requireManager() {
+  const session = await requireSession();
+  if (session.user.role !== "MANAGER") redirect(defaultRouteFor(session.user.role));
   return session;
 }

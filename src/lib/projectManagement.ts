@@ -33,7 +33,7 @@ export function pmConfig() {
 
 export class PmError extends Error {}
 
-const ROLE: Record<string, string> = { SUPER_ADMIN: "Super Admin", ADVISER: "Adviser", UNDERWRITER: "Underwriter", POLICY_SERVICE_ASSOCIATE: "Policy Service Associate" };
+const ROLE: Record<string, string> = { SUPER_ADMIN: "Super Admin", ADVISER: "Adviser", UNDERWRITER: "Underwriter", POLICY_SERVICE_ASSOCIATE: "Policy Service Associate", MANAGER: "Manager" };
 const PRIORITY: Record<Urgency, string> = { low: "low", medium: "medium", high: "high" };
 const SEVERITY: Record<Urgency, string> = { low: "minor", medium: "major", high: "blocker" };
 

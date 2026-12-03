@@ -8,7 +8,7 @@ import { HomeIcon, ChartIcon, ListIcon, ShuffleIcon, UploadIcon, UsersIcon, Clip
  * what is shown.
  */
 
-export type Role = "SUPER_ADMIN" | "ADVISER" | "POLICY_SERVICE_ASSOCIATE" | "UNDERWRITER";
+export type Role = "SUPER_ADMIN" | "ADVISER" | "POLICY_SERVICE_ASSOCIATE" | "UNDERWRITER" | "MANAGER";
 
 export type NavItem = {
   href: string;
@@ -48,6 +48,9 @@ export function navFor(role: Role, showExtras = false, owner = false): NavItem[]
   }
   if (role === "POLICY_SERVICE_ASSOCIATE") {
     return [{ href: "/admin/renewals", label: "Renewals", icon: ListIcon }];
+  }
+  if (role === "MANAGER") {
+    return [{ href: "/team", label: "My team", icon: UsersIcon }];
   }
   const items: NavItem[] = [{ href: "/workspace", label: "My renewals", icon: FolderIcon, exact: true }];
   items.push({ href: "/workspace/board", label: "Board", icon: ClipboardIcon, features: ["board"] });

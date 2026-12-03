@@ -1,5 +1,6 @@
 import { requireSession } from "@/lib/guards";
 import { prisma } from "@/lib/prisma";
+import { managedAdviserIds } from "@/lib/teamAccess";
 import BackButton from "@/components/BackButton";
 import { CompanyBadge, BookTypeBadge, StatusBadge } from "@/components/Badges";
 import { notFound, redirect } from "next/navigation";
@@ -61,7 +62,10 @@ export default async function RenewalDetailPage({ params }: { params: { id: stri
   const isAdviser = session.user.role === "ADVISER";
   const holdsClient = isAdviser && transfersOn && (isOwner || (await holdsSameClient(session.user.id, renewal.clientName)));
   const viewOnly = isAdviser && !isOwner && holdsClient;
-  if (!isAdmin && !isOwner && !isPSA && !viewOnly) redirect("/workspace");
+  // A Manager may open, view only, the policies of advisers in the team(s) they manage.
+  const teamIds = session.user.role === "MANAGER" ? await managedAdviserIds(session.user.id) : new Set<string>();
+  const managerView = !!renewal.assignedAdviserId && teamIds.has(renewal.assignedAdviserId);
+  if (!isAdmin && !isOwner && !isPSA && !viewOnly && !managerView) redirect("/workspace");
   const myTransfers = viewOnly
     ? await prisma.transferRequest.findMany({
         where: { renewalId: renewal.id, requestedById: session.user.id, status: { in: ["PENDING", "DECLINED"] } },
@@ -102,7 +106,7 @@ export default async function RenewalDetailPage({ params }: { params: { id: stri
     select: { id: true, policyNumber: true, insurer: true, renewalDate: true, status: true, assignedAdviserId: true, assignedUnderwriterId: true, assignedAdviser: { select: { name: true } } },
   });
   const canOpen = (o: { assignedAdviserId: string | null; assignedUnderwriterId: string | null }) =>
-    isAdmin || isPSA || holdsClient || o.assignedAdviserId === session.user.id || o.assignedUnderwriterId === session.user.id;
+    isAdmin || isPSA || holdsClient || (!!o.assignedAdviserId && teamIds.has(o.assignedAdviserId)) || o.assignedAdviserId === session.user.id || o.assignedUnderwriterId === session.user.id;
 
   const isStuck = (await markStuck([{ id: renewal.id }]))[0].stuck;
   const money = (n: number | null) => (n != null ? n.toLocaleString("en-NZ", { style: "currency", currency: "NZD" }) : "—");
@@ -222,7 +226,7 @@ export default async function RenewalDetailPage({ params }: { params: { id: stri
               <div className="card p-5 sm:p-6">
                 <CommentThread
               renewalId={renewal.id}
-              readOnly={viewOnly}
+              readOnly={viewOnly || managerView}
               initialComments={renewal.comments.map((c) => ({
                 id: c.id,
                 body: c.body,

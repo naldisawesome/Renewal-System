@@ -62,7 +62,7 @@ export const createUserSchema = z.object({
   firstName: z.string().trim().min(1, "First name is required").max(60),
   lastName: z.string().trim().min(1, "Last name is required").max(60),
   email: z.string().email("Enter a valid email"),
-  role: z.enum(["SUPER_ADMIN", "ADVISER", "POLICY_SERVICE_ASSOCIATE", "UNDERWRITER"]),
+  role: z.enum(["SUPER_ADMIN", "ADVISER", "POLICY_SERVICE_ASSOCIATE", "UNDERWRITER", "MANAGER"]),
   password: passwordComplexity,
 });
 
@@ -71,8 +71,11 @@ export const updateUserSchema = z.object({
   firstName: z.string().trim().max(60).optional(),
   lastName: z.string().trim().max(60).optional(),
   email: z.string().optional(),
-  role: z.enum(["SUPER_ADMIN", "ADVISER", "POLICY_SERVICE_ASSOCIATE", "UNDERWRITER"]),
+  role: z.enum(["SUPER_ADMIN", "ADVISER", "POLICY_SERVICE_ASSOCIATE", "UNDERWRITER", "MANAGER"]),
   showExtras: z.boolean().optional(),
+  // Teams (added 2026-12-03): the teams this person is in, and for a Manager the teams they manage.
+  teams: z.array(z.enum(["DOMESTIC", "COMMERCIAL"])).max(2).optional(),
+  managesTeams: z.array(z.enum(["DOMESTIC", "COMMERCIAL"])).max(2).optional(),
 });
 
 export const avatarUploadSchema = z.object({

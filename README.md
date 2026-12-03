@@ -17,7 +17,7 @@ NextAuth, Zod, Tailwind**, deployed on **Vercel**.
   (CIL-CW)**, **Blanket Renewals (BAL)**, or **Blanket Contract Works (BAL-CW)**.
 - Uploading a file again **only adds rows that aren't in the system yet**. Rows already in the system
   are never changed or removed, so assignments, statuses, notes and details stay exactly as they are.
-- **Login / logout** with four roles (people sign in with their company Google account):
+- **Login / logout** with five roles (people sign in with their company Google account):
   - **Super Admin (manager)** — uploads files, approves new accounts, allocates renewals,
     sees everything across both books.
   - **Adviser** — sees only the renewals assigned to them, updates status, adds notes. They can also open,
@@ -25,6 +25,7 @@ NextAuth, Zod, Tailwind**, deployed on **Vercel**.
     moved to them with **Request transfer**.
   - **Underwriter** — works the renewals assigned to them as underwriter and records the quote.
   - **Policy Service Associate** — read-only view of All renewals, can leave notes.
+  - **Manager** — sees **My team** only: the Domestic and/or Commercial team they manage, view only (see Teams below).
   Name and email come from the person's Google account and can't be edited in the app.
 - **Self-registration with approval** — an adviser creates an account, but can't log in until a
   manager approves them from the Users page.
@@ -149,6 +150,16 @@ and are shown and treated exactly as Needs quote (no data was migrated).
   `DEFAULT_INVITE_BODY` in `src/lib/booking.ts`). Feature switch: "Client bookings". Code: `src/lib/booking.ts`,
   `src/lib/bookingTokens.ts`, `src/lib/bookingServer.ts`, `src/app/book/`, `src/app/workspace/bookings/`,
   `src/app/api/book/`, `src/app/api/appointments/`, `src/app/renewals/[id]/BookingCard.tsx`.
+- **Teams and managers (Domestic / Commercial).** On **Settings → Users → Edit**, a Super Admin ticks the team(s)
+  an adviser is in (Domestic, Commercial or both) and, for someone with the **Manager** role, the team(s) they manage.
+  The Users list shows a **Team** column ("Manages Domestic" for managers). A Manager signs in to **My team**
+  (`/team`): the team's forecasted sales, policies, secured/renewed and overdue at the top, each adviser side by side
+  below (same month and date filters as Insights), and one adviser's charts and policies when a name is selected.
+  Managers who look after both teams get a Domestic / Commercial switch. They can open their team's policies
+  **view only** (no status, details, follow-up or note changes) and Find a renewal searches only their team's
+  policies. Super Admins also get an Everyone / Domestic team / Commercial team filter on **Insights → By adviser**.
+  Team changes are recorded in the Audit log. Code: `src/lib/teams.ts`, `src/lib/teamAccess.ts`, `src/app/team/`,
+  `src/components/insights/AdviserViews.tsx`, `src/components/insights/TeamSwitch.tsx`.
 - **Who's online (Users page, Super Admins).** An Online column and a dot on each avatar: **Online** (green) =
   the system is open and they've clicked, typed or scrolled in the last 15 minutes; **Idle** (amber, "Idle for 27
   min") = open but untouched for 15+ minutes; **Offline** = closed or the computer is asleep (no heartbeat for 3

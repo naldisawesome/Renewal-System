@@ -6,6 +6,7 @@ import { NextResponse } from "next/server";
 function defaultRouteFor(role: string | undefined) {
   if (role === "SUPER_ADMIN") return "/admin";
   if (role === "POLICY_SERVICE_ASSOCIATE") return "/admin/renewals";
+  if (role === "MANAGER") return "/team";
   return "/workspace";
 }
 
@@ -33,6 +34,12 @@ export default withAuth(
       const isRenewalsList = path === "/admin/renewals";
       const allowed = role === "SUPER_ADMIN" || (role === "POLICY_SERVICE_ASSOCIATE" && isRenewalsList);
       if (!allowed) {
+        return NextResponse.redirect(new URL(defaultRouteFor(role), req.url));
+      }
+    }
+
+    if (path === "/team" || path.startsWith("/team/")) {
+      if (role !== "MANAGER") {
         return NextResponse.redirect(new URL(defaultRouteFor(role), req.url));
       }
     }
@@ -70,6 +77,7 @@ export const config = {
   matcher: [
     "/admin/:path*",
     "/workspace/:path*",
+    "/team/:path*",
     "/renewals/:path*",
     "/change-password",
     "/api/renewals/:path*",
