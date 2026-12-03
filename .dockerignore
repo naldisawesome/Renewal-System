@@ -1,0 +1,9 @@
+node_modules
+.next
+.git
+.env
+.env.*
+*.zip
+tsconfig.tsbuildinfo
+qa-bug-hunt
+qa-reports

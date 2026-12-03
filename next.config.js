@@ -18,6 +18,9 @@ const csp = [
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  // Google Cloud Run (added 2026-12-03): the Dockerfile sets NEXT_OUTPUT=standalone so the build is a small
+  // self-contained server. Vercel doesn't set it, so nothing changes there.
+  ...(process.env.NEXT_OUTPUT === "standalone" ? { output: "standalone" } : {}),
   async headers() {
     return [
       {

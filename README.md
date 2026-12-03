@@ -310,6 +310,69 @@ terminal instead of a browser.
 
 ---
 
+## Hosting on Google Cloud Run (instead of Vercel)
+
+Added 2026-12-03 as a temporary home while there's no budget for Vercel Pro (Vercel's free plan doesn't allow
+business use). Everything is done in the browser. The app, its features and the Supabase database stay exactly the
+same; only where the app runs changes. Vercel can keep running alongside until you switch staff over.
+
+How it works: on every push to `master`, Google Cloud Build builds the app from the `Dockerfile` (running the tests
+first) and Cloud Run serves it. When a new version starts, `docker-start.sh` runs the same `prisma db push` Vercel ran
+on each deploy, in the background: it does nothing when the schema hasn't changed, and it never deletes data (a
+change that would lose data stops with a message in the logs instead). Set `SKIP_DB_PUSH=1` to turn this off.
+
+**Before you start:** check your Supabase region (Supabase → Project Settings → General). Run the app in the Google
+region closest to it, e.g. Supabase Sydney (`ap-southeast-2`) → Cloud Run `australia-southeast1`; Supabase
+`us-east-1` → Cloud Run `us-east4`. Keeping them close keeps pages fast.
+
+1. **Create the project.** Go to console.cloud.google.com, sign in, and create a project called `renewal-system`.
+   Add a billing account with the card when asked. New accounts get US$300 in free credits.
+2. **Set a budget alert.** Billing → Budgets & alerts → Create budget: all services, amount **US$1**, alerts at 50%,
+   90% and 100%. Google emails you the moment anything costs money. (It doesn't stop charges; it warns you.)
+3. **Give the company access.** IAM & Admin → IAM → Grant access: your manager's (or IT's) email, role **Owner**.
+4. **Create the service from GitHub.** Cloud Run → **Deploy container** → **Service** → choose **Continuously deploy
+   from a repository** → **Set up with Cloud Build** (enable the APIs it asks for).
+   - Repository provider **GitHub**, sign in, pick `naldisawesome/Renewal-System`.
+   - Branch `^master$`, Build type **Dockerfile**, Source location `/Dockerfile`. Save.
+   - Service name `renewal-system`, the region you picked above.
+   - Authentication: **Allow public access** (the app has its own Google sign-in).
+   - Billing: **Request-based**. Scaling: minimum instances **0**, maximum **3**.
+   - Containers → Settings: port **8080**, memory **1 GiB**, CPU **1**, request timeout **300** seconds.
+   - Containers → Variables & secrets: add every variable from Vercel (Vercel → Settings → Environment Variables)
+     with the same names and values: `DATABASE_URL`, `DIRECT_URL`, `NEXTAUTH_SECRET`, `GOOGLE_CLIENT_ID`,
+     `GOOGLE_CLIENT_SECRET`, `CRON_SECRET`, `PM_URL`, `PM_API_TOKEN`, `PM_PROJECT_KEY`, and any email and owner
+     settings you have (`RESEND_API_KEY`, `EMAIL_FROM`, `OWNER_EMAIL`, `ALLOWED_EMAIL_DOMAINS` …). Leave
+     `NEXTAUTH_URL` and `APP_URL` for step 5.
+   - Create. The first build takes about 5–10 minutes (Cloud Build → History shows progress).
+5. **Set the address.** When it's ready, copy the service URL at the top (it ends in `.run.app`). Edit & deploy new
+   revision → Variables: add `NEXTAUTH_URL` and `APP_URL`, both set to that URL (no slash at the end). Deploy.
+6. **Allow Google sign-in on the new address.** In the Google Cloud project that holds the app's sign-in client
+   (APIs & Services → Credentials → the OAuth 2.0 client used for `GOOGLE_CLIENT_ID`), add:
+   - Authorized JavaScript origins: `https://<your-url>.run.app`
+   - Authorized redirect URIs: `https://<your-url>.run.app/api/auth/callback/google`
+   Keep the Vercel ones until you've switched over.
+7. **Move the daily job.** Cloud Scheduler → Create job: name `renewal-deadlines`, same region, frequency
+   `0 19 * * *`, time zone **UTC** (the same time as on Vercel). Target type **HTTP**, URL
+   `https://<your-url>.run.app/api/cron/deadlines`, method **GET**, add header `Authorization` with the value
+   `Bearer <your CRON_SECRET>`. Create, then **Force run** once; Settings → System health should show it ran.
+   Running on both Vercel and Google on the same day is safe: the job never sends the same reminder twice.
+8. **Check it.** Sign in on the new address and open My renewals, a policy, Insights and Settings → System health.
+   Both addresses use the same database, so everything you see is the same live data.
+9. **Switch over.** Send staff the new address. After a few days with no problems, remove the project from Vercel
+   (or disconnect its Git repository) and remove the old Vercel addresses from the sign-in client.
+10. **Keep storage free.** Artifact Registry → `cloud-run-source-deploy` → Cleanup policies: keep the **2** most
+    recent versions and delete the rest, so old builds don't pile up.
+
+**Costs:** at our usage the Cloud Run free tier (2 million requests and 180,000 vCPU-seconds a month) covers it.
+Regions outside North America (like Sydney) are priced a little higher and data sent to browsers there isn't in the
+free allowance, so expect cents rather than dollars at most. The US$1 alert will tell you either way. The first page
+after a quiet spell takes a few seconds longer while the app starts.
+
+**Moving to a company account later** is just a billing change (Billing → Account management → Change billing on
+the project). Nothing is rebuilt or moved.
+
+---
+
 ## Day-to-day usage
 
 **As the manager (Super Admin):**

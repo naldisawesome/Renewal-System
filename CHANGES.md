@@ -1,3 +1,18 @@
+# Update 2026-12-03: ready to host on Google Cloud Run
+
+- The app can now also run on **Google Cloud Run**, as a temporary home while there's no budget for Vercel Pro.
+  Nothing changes on Vercel; both can run side by side on the same database while you switch over.
+- New files: `Dockerfile` (tests, then builds the app into a small container), `docker-start.sh` (starts it and brings
+  the database schema up to date in the background, exactly as Vercel's build did; never deletes data; skip with
+  `SKIP_DB_PUSH=1`), `.dockerignore`. `next.config.js` builds a standalone server only when `NEXT_OUTPUT=standalone`
+  is set (the Dockerfile sets it; Vercel doesn't).
+- The daily deadline job moves to **Cloud Scheduler**, calling the same `/api/cron/deadlines` with the same
+  `CRON_SECRET`.
+- Step-by-step browser-only setup, costs and switch-over: README → "Hosting on Google Cloud Run".
+- No database changes. No screen changes.
+
+---
+
 # Update 2026-12-03: teams and a Manager view (Domestic / Commercial)
 
 - **Teams.** Settings → Users → Edit now has Domestic and Commercial tick boxes. An adviser can be in one team, both,
