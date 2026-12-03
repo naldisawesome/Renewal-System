@@ -160,6 +160,10 @@ and are shown and treated exactly as Needs quote (no data was migrated).
   policies. Super Admins also get an Everyone / Domestic team / Commercial team filter on **Insights → By adviser**.
   Team changes are recorded in the Audit log. Code: `src/lib/teams.ts`, `src/lib/teamAccess.ts`, `src/app/team/`,
   `src/components/insights/AdviserViews.tsx`, `src/components/insights/TeamSwitch.tsx`.
+- **Role changes apply straight away.** When a Super Admin changes someone's role, that person doesn't need to sign
+  out: within about a minute their open page takes them to the home page for the new role, with the right menu.
+  Suspending or deleting someone signs them out within about a minute in the same way. (Open pages re-check the
+  session every 45 seconds; code: `src/components/RoleWatcher.tsx`, the jwt callback in `src/lib/auth.ts`.)
 - **Who's online (Users page, Super Admins).** An Online column and a dot on each avatar: **Online** (green) =
   the system is open and they've clicked, typed or scrolled in the last 15 minutes; **Idle** (amber, "Idle for 27
   min") = open but untouched for 15+ minutes; **Offline** = closed or the computer is asleep (no heartbeat for 3

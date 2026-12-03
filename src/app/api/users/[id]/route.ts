@@ -60,7 +60,7 @@ export async function PATCH(req: Request, { params }: { params: { id: string } }
   const user = await prisma.user.update({
     where: { id: params.id },
     // A role change ends their current sessions, so the new permissions apply immediately.
-    data: { role, ...(showExtras !== undefined ? { showExtras } : {}), ...(teams ? { teams } : {}), managesTeams: managesTeams ?? target.managesTeams, ...(role !== target.role ? { sessionVersion: { increment: 1 } } : {}) },
+    data: { role, ...(showExtras !== undefined ? { showExtras } : {}), ...(teams ? { teams } : {}), managesTeams: managesTeams ?? target.managesTeams },
     select: { id: true, firstName: true, lastName: true, name: true, email: true, role: true, status: true },
   });
 

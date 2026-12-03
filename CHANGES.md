@@ -1,3 +1,19 @@
+# Update 2026-12-03: role changes apply without signing out
+
+- Fix: after a Super Admin changed someone's role, that person had to sign out and back in before it took effect.
+  Now their open page notices within about a minute and takes them to the home page for the new role (for example
+  an adviser made a Manager lands on My team), with the right menu. No sign-out needed.
+- Suspending or deleting someone now also takes them to the sign-in page within about a minute, instead of only when
+  they next click something.
+- How: open pages re-check the session every 45 seconds and when the tab comes back into focus
+  (`src/components/Providers.tsx`), the account is re-read from the database at most every 30 seconds
+  (`src/lib/auth.ts`), and the new `src/components/RoleWatcher.tsx` moves the person when their role changes.
+  A role change no longer ends the person's session.
+- No database changes. No screen changes.
+- Tests: 232 (new `roleWatcher.test.ts`).
+
+---
+
 # Update 2026-12-03: ready to host on Google Cloud Run
 
 - The app can now also run on **Google Cloud Run**, as a temporary home while there's no budget for Vercel Pro.

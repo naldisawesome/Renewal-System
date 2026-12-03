@@ -15,7 +15,7 @@ import { checkGoogleAccount, googleConfigured, passwordLoginEnabled, type Google
 // change take effect for a user who is already logged in, instead of only
 // blocking their *next* login - the practical meaning of "server-side
 // session revocation" for a stateless JWT session.
-const REVALIDATE_INTERVAL_MS = 60 * 1000; // 1 minute
+const REVALIDATE_INTERVAL_MS = 30 * 1000; // 30 seconds (open pages also check the session every 45 seconds)
 
 // Compared against when an email has no account, so a wrong email takes as long as a wrong password and the
 // response time doesn't reveal which emails are registered. (A bcrypt hash of a random string, same cost as real passwords: 10.)
