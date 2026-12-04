@@ -1,3 +1,12 @@
+# Update 2026-12-04: easier to read in light mode
+
+- After the recolour, grey text (labels, table headings, second lines, counts) was too faint in light mode. The grey
+  shades are now darker (`slate-300` to `slate-700` in `tailwind.config.ts`, and `--muted` / hairlines in
+  `globals.css`), so secondary text has at least 6:1 contrast on the page background. Brand colours unchanged.
+- Colours only: no layout, feature or database changes.
+
+---
+
 # Update 2026-12-04: recoloured to the Blanket and Cactus brands
 
 - Colours taken from blanket.co.nz and hicactus.com:
