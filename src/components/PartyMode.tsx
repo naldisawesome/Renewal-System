@@ -32,11 +32,9 @@ function saveOn(on: boolean) {
     /* private browsing: the party just won't be remembered */
   }
 }
-const calm = () => typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 /** One burst of confetti from the top of the screen, gone after a few seconds. */
 export function throwConfetti() {
-  if (calm()) return;
   const canvas = document.createElement("canvas");
   canvas.setAttribute("aria-hidden", "true");
   canvas.style.cssText = "position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:60";
@@ -92,7 +90,6 @@ const BURST = ["#ff3cac", "#FFD23F", "#4C8EE6", "#7FA84A", "#784ba0"];
 
 /** A little confetti pop where a button was clicked (from the mock-up). */
 function popAt(x: number, y: number) {
-  if (calm()) return;
   for (let i = 0; i < 26; i++) {
     const c = document.createElement("div");
     c.className = "pm-confetti";

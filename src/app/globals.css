@@ -347,7 +347,10 @@ table, .num {
   scroll-behavior: auto !important;
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  /* Party mode is left out: people turn it on themselves, so they've asked for the movement. */
+  :where(*:not(.pm-scene, .pm-scene *, .pm-confetti)),
+  :where(*:not(.pm-scene, .pm-scene *))::before,
+  :where(*:not(.pm-scene, .pm-scene *))::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
@@ -426,8 +429,4 @@ table, .num {
 .pm-confetti{position:fixed;width:9px;height:14px;z-index:99;pointer-events:none;border-radius:2px;animation:pm-fall 1.6s ease-out forwards}
 @keyframes pm-fall{from{transform:translate(0,0) rotate(0);opacity:1}to{transform:translate(var(--dx),var(--dy)) rotate(720deg);opacity:0}}
 html.rs-party .page-title::after{content:" \1F389"}
-@media (prefers-reduced-motion: reduce){
-  .pm-scene *, .pm-scene{animation:none!important}
-  .pm-flyblanket,.pm-conga{display:none}
-}
 @media print{.pm-scene{display:none}}

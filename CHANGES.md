@@ -1,3 +1,13 @@
+# Update 2026-12-04: Party mode moves even with "Reduce motion" on
+
+- Fix: on computers with reduced animations switched on (Windows "Show animations" off, or Reduce motion on a Mac),
+  the party scene stood still. Party mode is something each person turns on themselves, so it now always moves:
+  dancing kiwis, conga line, flying carpet, disco ball and confetti. Everything else in the system still respects
+  the reduced-animation setting.
+- No database changes.
+
+---
+
 # Update 2026-12-04: Party mode
 
 - New **Party mode** switch in Settings → Feature switches (Admin group). It starts **off** and isn't counted as
@@ -9,7 +19,7 @@
     kiwi conga line, the flying Blanket carpet with a dancing cactus, and the party badge (shows the occasion
     message, or "KIWI + CACTUS PARTY"; click it for more confetti),
   - confetti pops on button clicks, 🎉 after page titles and 🥝 around the tab title.
-- Nothing in the scene blocks clicks. Reduce motion: still kiwis, no flying carpet, conga or confetti. Not printed.
+- Nothing in the scene blocks clicks. Not printed.
 - Switching the feature off removes the button and the scene for everyone.
 - Feature switches can now start off (`defaultOff`) and show their message box while on (`onMessage`) in
   `src/lib/features.ts`.
