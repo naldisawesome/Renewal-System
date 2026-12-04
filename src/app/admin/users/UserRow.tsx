@@ -28,7 +28,7 @@ type UserRowData = {
 
 const STATUS_STYLES: Record<string, string> = {
   PENDING: "bg-[#f7f0de] text-[#80600f] dark:bg-[#2d2615] dark:text-[#e2c47c]",
-  ACTIVE: "bg-[#e6f2ee] text-[#16685a] dark:bg-[#132a25] dark:text-[#8fd3c2]",
+  ACTIVE: "bg-[#e7f2e9] text-[#2a6b3c] dark:bg-[#14271a] dark:text-[#9cd3a8]",
   SUSPENDED: "bg-[#f8e9e6] text-[#a33a2c] dark:bg-[#311c19] dark:text-[#eda499]",
 };
 const STATUS_LABELS: Record<string, string> = { PENDING: "Waiting for approval", ACTIVE: "Active", SUSPENDED: "Suspended" };
@@ -373,7 +373,7 @@ function TeamChips({ teams, manager }: { teams: string[]; manager: boolean }) {
       {list.map((t) => (
         <span
           key={t}
-          className={`badge ${t === "DOMESTIC" ? "bg-[#e8f0fb] text-[#24508f] dark:bg-[#17243a] dark:text-[#9dbdf0]" : "bg-[#f3ecfa] text-[#6a3f99] dark:bg-[#271c33] dark:text-[#c9a8ef]"}`}
+          className={`badge ${t === "DOMESTIC" ? "bg-brand-50 text-brand-700 dark:bg-[#14223d] dark:text-[#9dbbe8]" : "bg-cactus-50 text-cactus-700 dark:bg-[#33221a] dark:text-[#eaa07a]"}`}
         >
           {TEAM_LABELS[t]}
         </span>

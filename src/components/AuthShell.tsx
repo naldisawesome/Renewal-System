@@ -13,15 +13,15 @@ export default function AuthShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="grid min-h-screen lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
-      <section className="relative hidden flex-col justify-between overflow-hidden bg-ink-900 p-14 text-[#e7ece9] lg:flex" aria-hidden="true">
+      <section className="relative hidden flex-col justify-between overflow-hidden bg-ink-900 p-14 text-[#e8eaf2] lg:flex" aria-hidden="true">
         <div className="flex items-baseline gap-3">
           <span className="text-[1.25rem] font-semibold tracking-[-0.01em]">Renewals</span>
-          <span className="text-[0.8125rem] text-[#9aa39e]">Cactus &amp; Blanket</span>
+          <span className="text-[0.8125rem] text-[#959cb0]">Cactus &amp; Blanket</span>
         </div>
 
         <div>
           <p className="max-w-md text-[2.5rem] font-semibold leading-[1.08] tracking-[-0.03em]">Every renewal, accounted for.</p>
-          <p className="mt-5 max-w-md text-[0.9375rem] leading-relaxed text-[#9aa39e]">
+          <p className="mt-5 max-w-md text-[0.9375rem] leading-relaxed text-[#959cb0]">
             Upload the export, hand renewals to the team, and follow each one from quote to outcome, with notes and a full history along the way.
           </p>
         </div>
@@ -32,11 +32,11 @@ export default function AuthShell({ children }: { children: ReactNode }) {
               <span
                 key={i}
                 className="rs-grow-y flex-1 rounded-[3px]"
-                style={{ height: `${h}%`, background: i === currentMonth ? "#6cc3b2" : "rgb(231 236 233 / 0.14)", animationDelay: `${i * 40}ms` }}
+                style={{ height: `${h}%`, background: i === currentMonth ? "#c8693a" : "rgb(232 234 242 / 0.14)", animationDelay: `${i * 40}ms` }}
               />
             ))}
           </div>
-          <div className="mt-2 flex gap-2 text-[0.6875rem] text-[#6b7570]">
+          <div className="mt-2 flex gap-2 text-[0.6875rem] text-[#666e85]">
             {MONTHS.map((m) => (
               <span key={m} className="flex-1">
                 {m}

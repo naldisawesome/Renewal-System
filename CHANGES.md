@@ -1,3 +1,18 @@
+# Update 2026-12-04: recoloured to the Blanket and Cactus brands
+
+- Colours taken from blanket.co.nz and hicactus.com:
+  - **Blanket navy `#083D77`** is the main colour: buttons, links, the current page and charts (Tailwind `brand-*`).
+  - **Cactus midnight `#13143E`** fills the sign-in panel and the floating actions bar (Tailwind `ink-*`).
+  - **Cactus orange `#C8693A`** marks Cactus policies and the current month on the sign-in panel (Tailwind
+    `cactus-*`; `#B0582C` on text so small labels stay readable).
+  - Greys now have a faint navy tint instead of green.
+- Portfolio labels: navy for Blanket, orange for Cactus. Team chips on Users: Domestic navy, Commercial orange.
+- "Due soon" warnings are golden amber so they can't be confused with Cactus orange; renewed stays green and overdue
+  stays red. Dark mode uses lighter versions of the same colours on deep navy.
+- Colours only: no layout, feature or database changes.
+
+---
+
 # Update 2026-12-03: role changes apply without signing out
 
 - Fix: after a Super Admin changed someone's role, that person had to sign out and back in before it took effect.

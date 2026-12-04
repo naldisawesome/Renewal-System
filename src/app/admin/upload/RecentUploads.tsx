@@ -64,7 +64,7 @@ export default function RecentUploads({ batches }: { batches: Batch[] }) {
                 <p className="text-[0.8125rem] text-slate-500">
                   {when(b.createdAt)}
                   {b.by ? `, ${b.by}` : ""}. {b.contractWorksOnly ? `${b.newCount} contract works added.` : b.updatedCount > 0 ? `${b.newCount} new, ${b.updatedCount} changed.` : `${b.newCount} added.`}
-                  {b.undoneAt && <span className="ml-1 font-medium text-[#93561b] dark:text-[#e3b17f]">Undone {when(b.undoneAt)}.</span>}
+                  {b.undoneAt && <span className="ml-1 font-medium text-[#7f6210] dark:text-[#e2c47c]">Undone {when(b.undoneAt)}.</span>}
                 </p>
               </div>
               {b.canUndo &&

@@ -53,7 +53,7 @@ export default function FeatureSwitches({ items, groups }: { items: Item[]; grou
                     title={i.description}
                     disabled={busy === i.key}
                     onClick={() => save(i.key, !i.enabled, i.enabled ? "" : i.message)}
-                    className={`relative h-6 w-11 shrink-0 rounded-full transition-colors disabled:opacity-60 ${i.enabled ? "bg-emerald-600" : "bg-slate-300 dark:bg-slate-700"}`}
+                    className={`relative h-6 w-11 shrink-0 rounded-full transition-colors disabled:opacity-60 ${i.enabled ? "bg-brand-600" : "bg-slate-300 dark:bg-slate-700"}`}
                   >
                     <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition-all ${i.enabled ? "left-[22px]" : "left-0.5"}`} />
                   </button>

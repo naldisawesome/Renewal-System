@@ -92,7 +92,7 @@ export default function MyRenewalsTable({ renewals, who }: { renewals: RenewalRo
                   {(soon || r.stuck) && (
                     <span className="mt-0.5 flex items-center gap-1.5">
                       {soon && <span className={`text-[0.75rem] ${dueTone(days!)}`}>{dueChip(days!)}</span>}
-                      {r.stuck && <span title="Open and due soon, but nothing has happened for a week" className="rounded-full bg-[#f6e7d3] px-1.5 py-px text-[0.6875rem] font-medium text-[#8a4f12] dark:bg-[#3a2a14] dark:text-[#e8b97c]">Stuck</span>}
+                      {r.stuck && <span title="Open and due soon, but nothing has happened for a week" className="rounded-full bg-[#f6edd3] px-1.5 py-px text-[0.6875rem] font-medium text-[#7a5c0c] dark:bg-[#2e2812] dark:text-[#e6c77e]">Stuck</span>}
                     </span>
                   )}
                 </td>

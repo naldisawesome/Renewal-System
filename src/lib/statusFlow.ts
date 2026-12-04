@@ -38,9 +38,9 @@ export const STATUS_BADGE_STYLES: Record<string, string> = {
   IN_PROGRESS: "bg-[#eaf0f8] text-[#3f5f8f] dark:bg-[#1c2636] dark:text-[#a9bfe3]",
   QUOTED: "bg-[#e3f1f2] text-[#1d6f7a] dark:bg-[#132a2d] dark:text-[#8ccfd8]",
   CONTACTED: "bg-[#f1ebf6] text-[#6d4b86] dark:bg-[#271f2e] dark:text-[#c9addf]",
-  RENEWED: "bg-[#e6f2ee] text-[#16685a] dark:bg-[#132a25] dark:text-[#8fd3c2]",
+  RENEWED: "bg-[#e7f2e9] text-[#2a6b3c] dark:bg-[#14271a] dark:text-[#9cd3a8]",
   CANCELLED: "bg-[#f8e9e6] text-[#a33a2c] dark:bg-[#311c19] dark:text-[#eda499]",
-  LAPSED: "bg-[#f6ece0] text-[#93561b] dark:bg-[#2e2216] dark:text-[#e3b17f]",
+  LAPSED: "bg-[#f7f0dc] text-[#7f6210] dark:bg-[#2a2412] dark:text-[#e2c47c]",
 };
 
 /**
@@ -54,14 +54,14 @@ export const STATUS_BADGE_STYLES: Record<string, string> = {
  * so a status reads as the same colour everywhere in the app.
  */
 export const STATUS_CHART_COLORS: Record<string, string> = {
-  UNASSIGNED: "#9aa39e",
+  UNASSIGNED: "#959cb0",
   ASSIGNED: "#5b7bb0",
   IN_PROGRESS: "#5b7bb0",
   QUOTED: "#2f8f9c",
   CONTACTED: "#8a68a6",
-  RENEWED: "#1d7465",
+  RENEWED: "#2f7a46",
   CANCELLED: "#b5483a",
-  LAPSED: "#b8752f",
+  LAPSED: "#b08a1f",
 }
 
 export const NEXT_STATUSES: Record<string, string[]> = {

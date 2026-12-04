@@ -79,7 +79,7 @@ export default function OutcomeCard({
               <p>
                 <span className="figure text-[1.5rem] leading-none">{money(outcome.premium, 2)}</span>
                 {change != null && (
-                  <span className={`num ml-2 text-[0.8125rem] ${change > 0 ? "text-[#16685a] dark:text-[#8fd3c2]" : change < 0 ? "text-[#a33a2c] dark:text-[#eda499]" : "text-slate-500"}`}>
+                  <span className={`num ml-2 text-[0.8125rem] ${change > 0 ? "text-[#2a6b3c] dark:text-[#9cd3a8]" : change < 0 ? "text-[#a33a2c] dark:text-[#eda499]" : "text-slate-500"}`}>
                     {pct(change)}
                   </span>
                 )}

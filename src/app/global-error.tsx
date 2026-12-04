@@ -10,12 +10,12 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
   }, [error]);
   return (
     <html lang="en">
-      <body style={{ fontFamily: "system-ui, sans-serif", padding: "64px 24px", maxWidth: 560, margin: "0 auto", color: "#16201d", background: "#f6f7f5" }}>
+      <body style={{ fontFamily: "system-ui, sans-serif", padding: "64px 24px", maxWidth: 560, margin: "0 auto", color: "#171b2c", background: "#f5f6f9" }}>
         <h1 style={{ fontWeight: 400, fontSize: 28 }}>The Renewal System didn&apos;t load</h1>
-        <p style={{ color: "#5b6661" }}>
+        <p style={{ color: "#5c637a" }}>
           It has been reported. Try again in a moment{error.digest ? `, and quote reference ${error.digest} if you tell a Super Admin` : ""}.
         </p>
-        <button onClick={reset} style={{ marginTop: 16, padding: "10px 16px", borderRadius: 8, border: 0, background: "#0f5b50", color: "#fff", fontWeight: 600 }}>
+        <button onClick={reset} style={{ marginTop: 16, padding: "10px 16px", borderRadius: 8, border: 0, background: "#083d77", color: "#fff", fontWeight: 600 }}>
           Try again
         </button>
       </body>

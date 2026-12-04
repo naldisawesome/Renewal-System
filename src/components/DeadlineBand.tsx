@@ -4,10 +4,10 @@ import { DUE_WINDOWS, type DueKey } from "@/lib/deadlines";
 const URGENCY: Record<DueKey, string> = {
   overdue: "#b5483a",
   today: "#b5483a",
-  "3": "#b8752f",
+  "3": "#b08a1f",
   "7": "#c79a2e",
-  "14": "var(--hair-strong, #b9c1bc)",
-  "30": "var(--hair-strong, #b9c1bc)",
+  "14": "var(--hair-strong, #b9bfcf)",
+  "30": "var(--hair-strong, #b9bfcf)",
 };
 
 /**

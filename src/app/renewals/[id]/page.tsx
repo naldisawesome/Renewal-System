@@ -115,7 +115,7 @@ export default async function RenewalDetailPage({ params }: { params: { id: stri
   const facts: [string, React.ReactNode][] = [
     ["Renewal date", renewal.renewalDate && renewal.renewalDate.getTime() !== 0 ? new Date(renewal.renewalDate).toLocaleDateString("en-NZ", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) : "No date"],
     ...(days != null && isOpenStatus(renewal.status) && days <= 30
-      ? ([["Due", <span key="due" className={`font-medium ${dueTone(days)}`}>{days < 0 ? `${-days} ${days === -1 ? "day" : "days"} overdue` : days === 0 ? "Today" : `In ${days} ${days === 1 ? "day" : "days"}`}{isStuck && <span title="Due soon, and nothing has happened for a week" className="ml-2 rounded-full bg-[#f6e7d3] px-1.5 py-px text-[0.6875rem] font-medium text-[#8a4f12] dark:bg-[#3a2a14] dark:text-[#e8b97c]">Stuck</span>}</span>]] as [string, React.ReactNode][])
+      ? ([["Due", <span key="due" className={`font-medium ${dueTone(days)}`}>{days < 0 ? `${-days} ${days === -1 ? "day" : "days"} overdue` : days === 0 ? "Today" : `In ${days} ${days === 1 ? "day" : "days"}`}{isStuck && <span title="Due soon, and nothing has happened for a week" className="ml-2 rounded-full bg-[#f6edd3] px-1.5 py-px text-[0.6875rem] font-medium text-[#7a5c0c] dark:bg-[#2e2812] dark:text-[#e6c77e]">Stuck</span>}</span>]] as [string, React.ReactNode][])
       : []),
     ["Invoice total", money(renewal.invoiceTotal)],
     ...(lastYear

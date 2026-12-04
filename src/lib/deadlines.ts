@@ -91,7 +91,7 @@ export function dueChip(days: number) {
 /** Colour of a deadline chip, by urgency. */
 export function dueTone(days: number) {
   if (days <= 0) return "text-[#a33a2c] dark:text-[#eda499]";
-  if (days <= 7) return "text-[#93561b] dark:text-[#e3b17f]";
+  if (days <= 7) return "text-[#7f6210] dark:text-[#e2c47c]";
   return "text-[#80600f] dark:text-[#e2c47c]";
 }
 

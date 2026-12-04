@@ -325,7 +325,7 @@ export default function RenewalsTable({
                   </span>
                   <span className="flex items-center gap-1.5 text-[0.75rem]">
                     {dueWindow(r.renewalDate, r.status) && <span className={dueTone(daysUntil(r.renewalDate)!)}>{dueChip(daysUntil(r.renewalDate)!)}</span>}
-                    {r.stuck && <span title="Open and due soon, but nothing has happened for a week" className="rounded-full bg-[#f6e7d3] px-1.5 py-px text-[0.6875rem] font-medium text-[#8a4f12] dark:bg-[#3a2a14] dark:text-[#e8b97c]">Stuck</span>}
+                    {r.stuck && <span title="Open and due soon, but nothing has happened for a week" className="rounded-full bg-[#f6edd3] px-1.5 py-px text-[0.6875rem] font-medium text-[#7a5c0c] dark:bg-[#2e2812] dark:text-[#e6c77e]">Stuck</span>}
                   </span>
                 </td>
                 <td className="whitespace-nowrap">

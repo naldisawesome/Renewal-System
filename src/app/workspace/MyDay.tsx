@@ -5,7 +5,7 @@ export default function MyDay({ overdue, followUps, stuck, toQuote = 0, active }
   const items = [
     { key: "quote", n: toQuote, label: "waiting for your quote", href: "/workspace?status=NEEDS_QUOTE", tone: "text-brand-700 dark:text-brand-200" },
     { key: "overdue", n: overdue, label: "overdue", href: "/workspace?due=overdue", tone: "text-[#a33a2c] dark:text-[#eda499]" },
-    { key: "followup", n: followUps, label: followUps === 1 ? "follow-up today" : "follow-ups today", href: "/workspace?followup=due", tone: "text-[#93561b] dark:text-[#e3b17f]" },
+    { key: "followup", n: followUps, label: followUps === 1 ? "follow-up today" : "follow-ups today", href: "/workspace?followup=due", tone: "text-[#7f6210] dark:text-[#e2c47c]" },
     { key: "stuck", n: stuck, label: "stuck", href: "/workspace?due=stuck", tone: "text-[#80600f] dark:text-[#e2c47c]" },
   ].filter((i) => i.n > 0);
 

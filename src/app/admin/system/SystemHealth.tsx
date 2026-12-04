@@ -5,7 +5,7 @@ import { RefreshIcon } from "@/components/icons";
 import type { HealthCheck } from "@/lib/systemHealth";
 
 const TONE: Record<HealthCheck["status"], { dot: string; badge: string; word: string }> = {
-  ok: { dot: "bg-[#1d7465]", badge: "bg-[#e6f2ee] text-[#16685a] dark:bg-[#132a25] dark:text-[#8fd3c2]", word: "Working" },
+  ok: { dot: "bg-[#2f7a46]", badge: "bg-[#e7f2e9] text-[#2a6b3c] dark:bg-[#14271a] dark:text-[#9cd3a8]", word: "Working" },
   warn: { dot: "bg-[#b08a1f]", badge: "bg-[#f7f0de] text-[#80600f] dark:bg-[#2d2615] dark:text-[#e2c47c]", word: "Needs attention" },
   fail: { dot: "bg-[#a33a2c]", badge: "bg-[#f8e9e6] text-[#a33a2c] dark:bg-[#311c19] dark:text-[#eda499]", word: "Not working" },
 };
@@ -57,7 +57,7 @@ export default function SystemHealth({ initial, checkedAt }: { initial: HealthCh
             <span className="flex items-center gap-2.5 text-slate-900 dark:text-slate-100">
               <span className="relative inline-flex h-2 w-2 shrink-0">
                 <span className={`h-2 w-2 rounded-full ${TONE[c.status].dot} ${c.status === "ok" ? "rs-live-dot" : ""}`} />
-                {c.status === "ok" && <span key={bump} className={`rs-ping absolute inset-0 text-[#1d7465]`} />}
+                {c.status === "ok" && <span key={bump} className={`rs-ping absolute inset-0 text-[#2f7a46]`} />}
               </span>
               {c.label}
             </span>

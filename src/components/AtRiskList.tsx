@@ -62,7 +62,7 @@ export default function AtRiskList({
                   </span>
                 </span>
                 <span className="flex flex-col items-end gap-1">
-                  <span className={`text-right text-[0.8125rem] ${r.urgent ? "font-medium text-[#a33a2c] dark:text-[#eda499]" : "text-[#93561b] dark:text-[#e3b17f]"}`}>
+                  <span className={`text-right text-[0.8125rem] ${r.urgent ? "font-medium text-[#a33a2c] dark:text-[#eda499]" : "text-[#7f6210] dark:text-[#e2c47c]"}`}>
                     {r.reason}
                   </span>
                   <span className="flex items-center gap-2 text-[0.75rem] text-slate-500">

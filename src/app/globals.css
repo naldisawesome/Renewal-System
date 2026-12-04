@@ -9,37 +9,37 @@
  * Colours come from tailwind.config.ts (slate = neutral, brand = jade); a few roles are named here.
  */
 :root {
-  --paper: #f6f7f5;
+  --paper: #f5f6f9;
   --surface: #ffffff;
-  --ink: #16201d;
-  --muted: #5b6661;
-  --hair: #e1e5e2;
-  --hair-strong: #c9cfcb;
-  --accent: #0f5b50;
-  --accent-soft: #eaf3f1;
-  --cactus: #4f7a3a;
-  --blanket: #4a5a8c;
-  --ring: #1d7465;
+  --ink: #15183a;
+  --muted: #5c637a;
+  --hair: #dfe2ea;
+  --hair-strong: #c6cbd7;
+  --accent: #083d77;
+  --accent-soft: #eaf0f8;
+  --cactus: #b0582c;
+  --blanket: #083d77;
+  --ring: #22599c;
   --late: #a33a2c;
-  --soon: #93561b;
-  --ok: #1d7465;
+  --soon: #7f6210;
+  --ok: #2f7a46;
 }
 .dark {
   color-scheme: dark;
-  --paper: #0f1513;
-  --surface: #151d1a;
-  --ink: #e7ece9;
-  --muted: #9aa39e;
-  --hair: #26302c;
-  --hair-strong: #38413d;
-  --accent: #6cc3b2;
-  --accent-soft: #14302a;
-  --cactus: #9cc285;
-  --blanket: #9fb0e0;
-  --ring: #73b2a6;
+  --paper: #0e1120;
+  --surface: #151a2e;
+  --ink: #e8eaf2;
+  --muted: #959cb0;
+  --hair: #252b42;
+  --hair-strong: #363c52;
+  --accent: #8fb4e6;
+  --accent-soft: #14223d;
+  --cactus: #eaa07a;
+  --blanket: #9dbbe8;
+  --ring: #7ba0d0;
   --late: #eda499;
-  --soon: #e3b17f;
-  --ok: #8fd3c2;
+  --soon: #e2c47c;
+  --ok: #9cd3a8;
 }
 
 html {
@@ -137,7 +137,7 @@ table, .num {
   @apply rounded-lg border border-[#ecc7c0] bg-[#f8e9e6] px-3 py-2 text-[0.875rem] text-[#8a2f23] dark:border-[#4d2722] dark:bg-[#311c19] dark:text-[#eda499];
 }
 .alert-ok {
-  @apply rounded-lg border border-[#bfdcd3] bg-[#e6f2ee] px-3 py-2 text-[0.875rem] text-[#16584c] dark:border-[#24423b] dark:bg-[#132a25] dark:text-[#8fd3c2];
+  @apply rounded-lg border border-[#bfdcc6] bg-[#e7f2e9] px-3 py-2 text-[0.875rem] text-[#25603a] dark:border-[#24422c] dark:bg-[#14271a] dark:text-[#9cd3a8];
 }
 .alert-warn {
   @apply rounded-lg border border-[#e6d3a8] bg-[#fbf6ea] px-3 py-2 text-[0.875rem] text-[#6b5114] dark:border-[#4a3d1f] dark:bg-[#231d10] dark:text-[#e2c47c];

@@ -164,6 +164,9 @@ and are shown and treated exactly as Needs quote (no data was migrated).
   out: within about a minute their open page takes them to the home page for the new role, with the right menu.
   Suspending or deleting someone signs them out within about a minute in the same way. (Open pages re-check the
   session every 45 seconds; code: `src/components/RoleWatcher.tsx`, the jwt callback in `src/lib/auth.ts`.)
+- **Brand colours.** Blanket navy `#083D77` (main colour), Cactus midnight `#13143E` (sign-in panel) and Cactus
+  orange `#C8693A` (Cactus marks). Change them in `tailwind.config.ts` (`brand`, `ink`, `cactus`) and the CSS
+  variables at the top of `src/app/globals.css`.
 - **Who's online (Users page, Super Admins).** An Online column and a dot on each avatar: **Online** (green) =
   the system is open and they've clicked, typed or scrolled in the last 15 minutes; **Idle** (amber, "Idle for 27
   min") = open but untouched for 15+ minutes; **Offline** = closed or the computer is asleep (no heartbeat for 3

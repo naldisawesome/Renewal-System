@@ -50,7 +50,7 @@ const ACTION_LABELS: Record<string, string> = {
 };
 
 const TONE = {
-  ok: "bg-[#e6f2ee] text-[#16685a] dark:bg-[#132a25] dark:text-[#8fd3c2]",
+  ok: "bg-[#e7f2e9] text-[#2a6b3c] dark:bg-[#14271a] dark:text-[#9cd3a8]",
   warn: "bg-[#f7f0de] text-[#80600f] dark:bg-[#2d2615] dark:text-[#e2c47c]",
   bad: "bg-[#f8e9e6] text-[#a33a2c] dark:bg-[#311c19] dark:text-[#eda499]",
   info: "bg-[#eaf0f8] text-[#3f5f8f] dark:bg-[#1c2636] dark:text-[#a9bfe3]",

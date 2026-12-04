@@ -74,7 +74,7 @@ export default function AnnouncementManager({ items }: { items: Item[] }) {
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
-                  {a.active && <span className="badge badge-dot bg-[#e6f2ee] text-[#16685a] dark:bg-[#132a25] dark:text-[#8fd3c2]">Showing</span>}
+                  {a.active && <span className="badge badge-dot bg-[#e7f2e9] text-[#2a6b3c] dark:bg-[#14271a] dark:text-[#9cd3a8]">Showing</span>}
                   <button type="button" disabled={busy === a.id} onClick={() => call(a.id, `/api/announcements/${a.id}`, { method: "PATCH", body: JSON.stringify({ active: !a.active }) })} className="btn-secondary min-h-[32px] px-3 py-1.5 text-[0.8125rem]">
                     {a.active ? "Take down" : "Show again"}
                   </button>

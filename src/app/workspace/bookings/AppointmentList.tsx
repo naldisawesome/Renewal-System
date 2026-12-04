@@ -18,7 +18,7 @@ type Row = {
 
 const STATUS: Record<string, { label: string; tone: string }> = {
   BOOKED: { label: "Booked", tone: "bg-brand-50 text-brand-800 dark:bg-brand-900/50 dark:text-brand-200" },
-  PAST: { label: "How did it go?", tone: "bg-[#f6e7d3] text-[#8a4f12] dark:bg-[#3a2a14] dark:text-[#e8b97c]" },
+  PAST: { label: "How did it go?", tone: "bg-[#f6edd3] text-[#7a5c0c] dark:bg-[#2e2812] dark:text-[#e6c77e]" },
   COMPLETED: { label: "Done", tone: "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300" },
   NO_SHOW: { label: "No-show", tone: "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300" },
   CANCELLED: { label: "Cancelled", tone: "bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400" },
