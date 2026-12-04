@@ -11,7 +11,7 @@ export default async function FeaturesPage() {
   const byKey = new Map(rows.map((r: any) => [r.key, r]));
   const items = FEATURES.map((f) => {
     const r: any = byKey.get(f.key);
-    return { ...f, enabled: f.locked ? true : r ? r.enabled : true, message: r?.message ?? "", by: r && !r.enabled ? r.updatedByName ?? null : null };
+    return { ...f, enabled: f.locked ? true : r ? r.enabled : !f.defaultOff, message: r?.message ?? "", by: r && !r.enabled ? r.updatedByName ?? null : null };
   });
   return (
     <main className="page" style={{ maxWidth: 1100 }}>

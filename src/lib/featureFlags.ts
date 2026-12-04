@@ -32,13 +32,23 @@ export async function getFlags(): Promise<Map<string, Flag>> {
 /** Keys currently switched off (locked features can never be off). */
 export async function offKeys(): Promise<string[]> {
   const flags = await getFlags();
-  return FEATURES.filter((f) => !f.locked && flags.get(f.key)?.enabled === false).map((f) => f.key);
+  return FEATURES.filter((f) => !f.locked && !flagOn(f, flags.get(f.key))).map((f) => f.key);
 }
 
 export async function isFeatureOn(key: string): Promise<boolean> {
   const def = featureByKey(key);
   if (!def || def.locked) return true;
-  return (await getFlags()).get(key)?.enabled !== false;
+  return flagOn(def, (await getFlags()).get(key));
+}
+
+/** A switch with no saved setting is on, unless the feature starts off (like Party mode). */
+export function flagOn(def: { defaultOff?: boolean }, flag: { enabled: boolean } | undefined): boolean {
+  return flag ? flag.enabled : !def.defaultOff;
+}
+
+/** The occasion message for Party mode (empty when none was written). */
+export async function partyMessage(): Promise<string> {
+  return (await getFlags()).get("party")?.message ?? "";
 }
 
 /**

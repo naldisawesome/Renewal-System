@@ -375,3 +375,59 @@ table, .num {
   from { transform: translateX(-100%); }
   to { transform: none; }
 }
+
+/* Party mode (see src/components/PartyMode.tsx and partyScene.ts). From the Blanket Cover mock-up, minus the bosses. */
+.pm-kiwi{position:fixed;width:86px;height:86px;z-index:45;pointer-events:none}
+.pm-kiwi-svg{width:100%;height:100%;overflow:visible}
+.pm-kw-body{transform-origin:58px 92px;animation:pm-kwDance .5s ease-in-out infinite alternate}
+.pm-kl{transform-origin:50px 92px;animation:pm-kwLeg .25s ease-in-out infinite alternate}
+.pm-kr{transform-origin:66px 92px;animation:pm-kwLeg .25s ease-in-out infinite alternate-reverse}
+@keyframes pm-kwDance{0%{transform:rotate(-12deg) translateY(0)}100%{transform:rotate(12deg) translateY(-10px)}}
+@keyframes pm-kwLeg{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+.pm-kiwi.pm-spin .pm-kw-body{animation:pm-kwSpin .9s linear infinite}
+@keyframes pm-kwSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.pm-kiwi.pm-hop{animation:pm-kwHop .6s ease-in-out infinite}
+@keyframes pm-kwHop{0%,100%{transform:translateY(0)}50%{transform:translateY(-26px)}}
+.pm-conga{position:fixed;bottom:6px;left:0;z-index:44;display:flex;gap:6px;animation:pm-conga 16s linear infinite;pointer-events:none}
+.pm-conga .pm-kiwi{position:static;width:58px;height:58px}
+@keyframes pm-conga{from{transform:translateX(-520px)}to{transform:translateX(110vw)}}
+.pm-disco{position:fixed;top:-10px;left:50%;width:54px;height:54px;margin-left:-27px;border-radius:50%;z-index:46;pointer-events:none;background:conic-gradient(#ddd,#888,#fff,#aaa,#eee,#777,#ddd);box-shadow:0 0 40px rgba(255,255,255,.7);animation:pm-discoSpin 2s linear infinite}
+@keyframes pm-discoSpin{to{transform:rotate(360deg)}}
+.pm-party-glow{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at 20% 30%,rgba(255,0,170,.07),transparent 40%),radial-gradient(circle at 80% 70%,rgba(0,200,255,.08),transparent 40%);animation:pm-glow 3s ease-in-out infinite alternate}
+@keyframes pm-glow{from{opacity:.4}to{opacity:1}}
+.pm-meme-badge{position:fixed;top:74px;right:24px;z-index:46;background:linear-gradient(90deg,#ff3cac,#784ba0,#2b86c5);color:#fff;font-weight:800;padding:6px 14px;border-radius:99px;font-size:13px;letter-spacing:.04em;animation:pm-wob 1s ease-in-out infinite alternate;box-shadow:0 6px 20px rgba(120,75,160,.4)}
+@keyframes pm-wob{from{transform:rotate(-4deg) scale(1)}to{transform:rotate(4deg) scale(1.06)}}
+
+.pm-flyblanket{position:fixed;left:0;top:0;width:230px;height:177px;z-index:47;pointer-events:none;animation:pm-flyPath 14s ease-in-out infinite}
+.pm-fb-svg{width:100%;height:100%;animation:pm-bob 1.1s ease-in-out infinite alternate}
+@keyframes pm-flyPath{
+ 0%{transform:translate(-280px,320px) rotate(4deg)}
+ 25%{transform:translate(28vw,120px) rotate(-5deg)}
+ 50%{transform:translate(62vw,340px) rotate(6deg)}
+ 75%{transform:translate(85vw,90px) rotate(-4deg)}
+ 100%{transform:translate(110vw,260px) rotate(3deg)}}
+@keyframes pm-bob{from{transform:translateY(-8px)}to{transform:translateY(8px)}}
+.pm-cloth{animation:pm-ripple .7s ease-in-out infinite alternate;transform-origin:130px 160px}
+@keyframes pm-ripple{from{d:path("M20 150 Q75 135 130 150 T240 150 L240 172 Q185 157 130 172 T20 172 Z")}to{d:path("M20 150 Q75 165 130 150 T240 150 L240 172 Q185 187 130 172 T20 172 Z")}}
+.pm-cactus{transform-origin:130px 148px;animation:pm-cDance .45s ease-in-out infinite alternate}
+@keyframes pm-cDance{from{transform:rotate(-10deg) translateY(0)}to{transform:rotate(10deg) translateY(-6px)}}
+.pm-c-arm-l{transform-origin:112px 108px;animation:pm-armL .45s ease-in-out infinite alternate}
+.pm-c-arm-r{transform-origin:148px 96px;animation:pm-armR .45s ease-in-out infinite alternate}
+@keyframes pm-armL{from{transform:rotate(25deg)}to{transform:rotate(-30deg)}}
+@keyframes pm-armR{from{transform:rotate(-30deg)}to{transform:rotate(25deg)}}
+.pm-flower{transform-origin:130px 46px;animation:pm-spinF 2s linear infinite}
+@keyframes pm-spinF{to{transform:rotate(360deg)}}
+.pm-sparkles{animation:pm-spark .5s steps(2) infinite}
+@keyframes pm-spark{50%{opacity:.2}}
+.pm-fb-label{position:absolute;left:50%;top:-24px;transform:translateX(-50%);background:#fff;color:#0A3D78;font:800 12px Inter,sans-serif;padding:3px 10px;border-radius:99px;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+
+.pm-badge-wrap{position:fixed;top:66px;left:0;right:0;z-index:46;display:flex;justify-content:center;pointer-events:none}
+.pm-meme-badge{position:static;pointer-events:auto;cursor:pointer;border:0;font-family:inherit}
+.pm-confetti{position:fixed;width:9px;height:14px;z-index:99;pointer-events:none;border-radius:2px;animation:pm-fall 1.6s ease-out forwards}
+@keyframes pm-fall{from{transform:translate(0,0) rotate(0);opacity:1}to{transform:translate(var(--dx),var(--dy)) rotate(720deg);opacity:0}}
+html.rs-party .page-title::after{content:" \1F389"}
+@media (prefers-reduced-motion: reduce){
+  .pm-scene *, .pm-scene{animation:none!important}
+  .pm-flyblanket,.pm-conga{display:none}
+}
+@media print{.pm-scene{display:none}}

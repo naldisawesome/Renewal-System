@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { navFor, isActive, type NavItem, type Role } from "./Sidebar";
 import NotificationBell from "./NotificationBell";
 import FeedbackButton from "./FeedbackButton";
+import PartyMode from "./PartyMode";
 import UserMenu from "./UserMenu";
 import CommandSearch from "./CommandSearch";
 import { MenuIcon, CloseIcon } from "./icons";
@@ -91,6 +92,7 @@ export default function AppShell({
   showExtras = false,
   off = [],
   owner = false,
+  party = "",
   children,
 }: {
   role: Role;
@@ -100,6 +102,8 @@ export default function AppShell({
   /** Features switched off right now. Menu items that belong only to off features disappear (the owner sees them marked "(off)"). */
   off?: string[];
   owner?: boolean;
+  /** Party mode's occasion message (only used while the owner has Party mode switched on). */
+  party?: string;
   children: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
@@ -171,6 +175,7 @@ export default function AppShell({
             <span className="md:hidden">
               <CommandSearch pages={items} variant="bar" />
             </span>
+            {!off.includes("party") && <PartyMode message={party} />}
             {feedbackOn && <FeedbackButton />}
             {showBell && <NotificationBell />}
             <UserMenu name={name} email={email} role={role} />

@@ -167,6 +167,10 @@ and are shown and treated exactly as Needs quote (no data was migrated).
 - **Brand colours.** Blanket navy `#083D77` (main colour), Cactus midnight `#13143E` (sign-in panel) and Cactus
   orange `#C8693A` (Cactus marks). Change them in `tailwind.config.ts` (`brand`, `ink`, `cactus`) and the CSS
   variables at the top of `src/app/globals.css`.
+- **Party mode (special occasions).** The owner switches **Party mode** on in Feature switches (with an optional
+  occasion message). Everyone then gets a party button in the top bar to turn on, just for themselves, confetti
+  and the Blanket Cover mock-up's party scene (kiwis, disco ball, flying Blanket carpet with a dancing cactus;
+  no bosses). Switch it off again after the occasion. Code: `src/components/PartyMode.tsx`.
 - **Who's online (Users page, Super Admins).** An Online column and a dot on each avatar: **Online** (green) =
   the system is open and they've clicked, typed or scrolled in the last 15 minutes; **Idle** (amber, "Idle for 27
   min") = open but untouched for 15+ minutes; **Offline** = closed or the computer is asleep (no heartbeat for 3

@@ -1,3 +1,23 @@
+# Update 2026-12-04: Party mode
+
+- New **Party mode** switch in Settings → Feature switches (Admin group). It starts **off** and isn't counted as
+  "switched off". While it's on, the owner can write an occasion message (e.g. "Merry Christmas from the team!").
+- While it's on, everyone gets a **party button** in the top bar. Each person turns the party on or off for
+  themselves (remembered in their browser):
+  - a confetti burst in the Blanket and Cactus colours,
+  - the scene from the Blanket Cover mock-up, **without the bosses**: disco ball, party glow, dancing kiwis and a
+    kiwi conga line, the flying Blanket carpet with a dancing cactus, and the party badge (shows the occasion
+    message, or "KIWI + CACTUS PARTY"; click it for more confetti),
+  - confetti pops on button clicks, 🎉 after page titles and 🥝 around the tab title.
+- Nothing in the scene blocks clicks. Reduce motion: still kiwis, no flying carpet, conga or confetti. Not printed.
+- Switching the feature off removes the button and the scene for everyone.
+- Feature switches can now start off (`defaultOff`) and show their message box while on (`onMessage`) in
+  `src/lib/features.ts`.
+- Code: `src/components/PartyMode.tsx`, `src/components/partyScene.ts`, styles at the end of `src/app/globals.css`.
+- No database changes (the switch uses the existing feature switches table). Tests: 234 (new `partyMode.test.ts`).
+
+---
+
 # Update 2026-12-04: easier to read in light mode
 
 - After the recolour, grey text (labels, table headings, second lines, counts) was too faint in light mode. The grey

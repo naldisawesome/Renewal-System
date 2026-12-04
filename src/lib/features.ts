@@ -4,7 +4,17 @@
  *
  * `locked` features are the core of the system: they are shown on the screen but can't be switched off.
  */
-export type FeatureDef = { key: string; label: string; description: string; group: string; locked?: boolean };
+export type FeatureDef = {
+  key: string;
+  label: string;
+  description: string;
+  group: string;
+  locked?: boolean;
+  /** Off until the owner switches it on (most features start on). */
+  defaultOff?: boolean;
+  /** Its message box shows while it's on (e.g. the occasion for Party mode), not while it's off. */
+  onMessage?: boolean;
+};
 
 export const FEATURE_GROUPS = ["Renewals", "Working a renewal", "Insights", "Admin", "Core (always on)"] as const;
 
@@ -30,6 +40,7 @@ export const FEATURES: FeatureDef[] = [
   { key: "system_health", group: "Admin", label: "System health", description: "The System page with its checks and problem reports." },
   { key: "backup", group: "Admin", label: "Backup download", description: "Downloading a full backup to Excel." },
   { key: "feedback", group: "Admin", label: "Report a bug or request a change", description: "The button in the top bar that sends bug reports and requests to the project management system." },
+  { key: "party", group: "Admin", label: "Party mode", defaultOff: true, onMessage: true, description: "For special occasions: everyone gets a party button in the top bar to turn on confetti and festive colours for themselves." },
   { key: "ai_agent", group: "Admin", label: "AI agent connection", description: "Sending events to the company AI agent and letting it look renewals up." },
 
   { key: "renewals", group: "Core (always on)", locked: true, label: "Renewals and renewal pages", description: "The lists, a renewal's details, status changes and outcomes." },
