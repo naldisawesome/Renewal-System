@@ -54,6 +54,7 @@ export function navFor(role: Role, showExtras = false, owner = false): NavItem[]
   }
   const items: NavItem[] = [{ href: "/workspace", label: "My renewals", icon: FolderIcon, exact: true }];
   items.push({ href: "/workspace/board", label: "Board", icon: ClipboardIcon, features: ["board"] });
+  if (role === "ADVISER") items.push({ href: "/workspace/all", label: "All renewals", icon: ListIcon, features: ["transfers"] });
   if (role === "ADVISER") items.push({ href: "/workspace/dashboard", label: "My dashboard", icon: ChartIcon, features: ["dashboard"] });
   if (role === "ADVISER") items.push({ href: "/workspace/bookings", label: "Bookings", icon: CalendarIcon, features: ["bookings"] });
   return items;

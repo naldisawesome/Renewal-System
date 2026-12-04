@@ -13,14 +13,12 @@ import FollowUpCard from "./FollowUpCard";
 import { Feature } from "@/components/FeatureProvider";
 import { markStuck } from "@/lib/stuck";
 import ClientPolicies from "./ClientPolicies";
-import TransferCard from "./TransferCard";
 import BookingCard from "./BookingCard";
 import { DEFAULT_INVITE_BODY, DEFAULT_INVITE_SUBJECT, fillInvite } from "@/lib/booking";
 import { renewalToken } from "@/lib/bookingTokens";
 import { appUrl } from "@/lib/bookingServer";
 import TransferDecision from "@/app/admin/transfers/TransferDecision";
 import { isFeatureOn } from "@/lib/featureFlags";
-import { holdsSameClient } from "@/lib/transfers";
 import { premiumChange, pct } from "@/lib/outcomeRules";
 import { nzToday } from "@/lib/deadlines";
 import { daysUntil, dueTone, isOpenStatus } from "@/lib/deadlines";
@@ -56,25 +54,18 @@ export default async function RenewalDetailPage({ params }: { params: { id: stri
     (session.user.role === "UNDERWRITER" && renewal.assignedUnderwriterId === session.user.id);
   const isPSA = session.user.role === "POLICY_SERVICE_ASSOCIATE";
   const canChangeStatus = isAdmin || isOwner;
-  // An adviser may open, view only, any policy of a client they already look after (either portfolio), and ask
-  // for it to be moved to them (see TransferCard). Everyone else who isn't on the policy goes back to their list.
+  // Advisers open only the policies assigned to them (2026-12-04). Any other policy they find on All renewals,
+  // where they can ask for it to be moved to them; following a link to one takes them there.
   const transfersOn = await isFeatureOn("transfers");
   const isAdviser = session.user.role === "ADVISER";
-  const holdsClient = isAdviser && transfersOn && (isOwner || (await holdsSameClient(session.user.id, renewal.clientName)));
-  const viewOnly = isAdviser && !isOwner && holdsClient;
+  if (isAdviser && !isOwner) redirect(transfersOn ? `/workspace/all?q=${encodeURIComponent(renewal.policyNumber)}` : "/workspace");
+  // Their own policy shows who holds the client's other policies (not linked: they ask for those on All renewals).
+  const holdsClient = isAdviser && transfersOn && isOwner;
   // A Manager may open, view only, the policies of advisers in the team(s) they manage.
   const teamIds = session.user.role === "MANAGER" ? await managedAdviserIds(session.user.id) : new Set<string>();
   const managerView = !!renewal.assignedAdviserId && teamIds.has(renewal.assignedAdviserId);
-  if (!isAdmin && !isOwner && !isPSA && !viewOnly && !managerView) redirect("/workspace");
-  const myTransfers = viewOnly
-    ? await prisma.transferRequest.findMany({
-        where: { renewalId: renewal.id, requestedById: session.user.id, status: { in: ["PENDING", "DECLINED"] } },
-        orderBy: { createdAt: "desc" },
-        take: 1,
-        include: { decidedBy: { select: { name: true } } },
-      })
-    : [];
-  const myLatest = myTransfers[0];
+  if (!isAdmin && !isOwner && !isPSA && !managerView) redirect("/workspace");
+
   // Admins see waiting requests for this policy right here, with the same Approve / Decline as Transfer requests.
   const waitingHere = isAdmin && transfersOn
     ? await prisma.transferRequest.findMany({ where: { renewalId: renewal.id, status: "PENDING" }, orderBy: { createdAt: "asc" }, include: { requestedBy: { select: { name: true } } } })
@@ -106,7 +97,7 @@ export default async function RenewalDetailPage({ params }: { params: { id: stri
     select: { id: true, policyNumber: true, insurer: true, renewalDate: true, status: true, assignedAdviserId: true, assignedUnderwriterId: true, assignedAdviser: { select: { name: true } } },
   });
   const canOpen = (o: { assignedAdviserId: string | null; assignedUnderwriterId: string | null }) =>
-    isAdmin || isPSA || holdsClient || (!!o.assignedAdviserId && teamIds.has(o.assignedAdviserId)) || o.assignedAdviserId === session.user.id || o.assignedUnderwriterId === session.user.id;
+    isAdmin || isPSA || (!!o.assignedAdviserId && teamIds.has(o.assignedAdviserId)) || o.assignedAdviserId === session.user.id || o.assignedUnderwriterId === session.user.id;
 
   const isStuck = (await markStuck([{ id: renewal.id }]))[0].stuck;
   const money = (n: number | null) => (n != null ? n.toLocaleString("en-NZ", { style: "currency", currency: "NZD" }) : "—");
@@ -171,19 +162,7 @@ export default async function RenewalDetailPage({ params }: { params: { id: stri
     status: a.status === "BOOKED" && a.startsAt.getTime() <= nowMs ? "COMPLETED" : a.status,
   }));
 
-  const transferCard = viewOnly ? (
-              <TransferCard
-                renewalId={renewal.id}
-                heldBy={renewal.assignedAdviser?.name ?? null}
-                closed={isClosed}
-                pendingSince={myLatest?.status === "PENDING" ? myLatest.createdAt.toISOString() : null}
-                lastDeclined={
-                  myLatest?.status === "DECLINED"
-                    ? { at: (myLatest.decidedAt ?? myLatest.createdAt).toISOString(), by: myLatest.decidedBy?.name ?? null, note: myLatest.decisionNote }
-                    : null
-                }
-              />
-  ) : null;
+
 
   return (
       <main className="page" style={{ maxWidth: 1240 }}>
@@ -219,14 +198,13 @@ export default async function RenewalDetailPage({ params }: { params: { id: stri
         {/* One page, no tabs. Activity is the main column, since notes are what people come here for; status,
             follow-up and the policy details sit beside it. */}
         {/* View only: on phones the transfer card comes before the notes so it's seen first. */}
-        {transferCard && <div className="mb-6 lg:hidden">{transferCard}</div>}
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
           <div className="min-w-0">
             <Feature name="notes">
               <div className="card p-5 sm:p-6">
                 <CommentThread
               renewalId={renewal.id}
-              readOnly={viewOnly || managerView}
+              readOnly={managerView}
               initialComments={renewal.comments.map((c) => ({
                 id: c.id,
                 body: c.body,
@@ -245,7 +223,6 @@ export default async function RenewalDetailPage({ params }: { params: { id: stri
           </div>
 
           <aside className="space-y-4">
-            {transferCard && <div className="hidden lg:block">{transferCard}</div>}
             {waitingHere.map((t) => (
               <div key={t.id} className="card border-brand-200 bg-brand-50/60 p-5 dark:border-brand-900/60 dark:bg-brand-900/40">
                 <h2 className="text-[0.875rem] font-semibold text-slate-900 dark:text-slate-100">Transfer requested</h2>

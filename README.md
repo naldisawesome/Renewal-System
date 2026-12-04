@@ -20,9 +20,8 @@ NextAuth, Zod, Tailwind**, deployed on **Vercel**.
 - **Login / logout** with five roles (people sign in with their company Google account):
   - **Super Admin (manager)** — uploads files, approves new accounts, allocates renewals,
     sees everything across both books.
-  - **Adviser** — sees only the renewals assigned to them, updates status, adds notes. They can also open,
-    **view only**, any other policy of a client they already look after (Cactus or Blanket) and ask for it to be
-    moved to them with **Request transfer**.
+  - **Adviser** — works the renewals assigned to them (status, notes). On **All renewals** they can see every
+    renewal but open only their own; for any other open policy they use **Request transfer**.
   - **Underwriter** — works the renewals assigned to them as underwriter and records the quote.
   - **Policy Service Associate** — read-only view of All renewals, can leave notes.
   - **Manager** — sees **My team** only: the Domestic and/or Commercial team they manage, view only (see Teams below).
@@ -32,9 +31,8 @@ NextAuth, Zod, Tailwind**, deployed on **Vercel**.
 - **Allocation** — the file's original "Sales Team" column is kept and shown for reference only;
   a manager manually assigns every renewal to an adviser from a checklist-style table (bulk
   select + assign, or reassign later).
-- **Transfer requests** — when a client's policies are split between advisers, an adviser opens the other policy
-  from "Other policies for this client" (view only: they can read it but not change status, details, follow-ups or
-  notes) and clicks **Request transfer**, with an optional reason. Super Admins are notified, see a reminder on
+- **Transfer requests** — an adviser finds any open policy on **All renewals** (`/workspace/all`: every renewal,
+  with search and filters; they can open only their own) and clicks **Request transfer**, with an optional reason. Super Admins are notified, see a reminder on
   Renewals, and decide on **Settings → Transfer requests** or on the renewal page itself. **Approve** moves the
   policy to the adviser who asked (status, notes and the underwriter stay as they are; a Not assigned policy becomes
   Needs quote) and tells both advisers; **Decline** leaves it where it is and tells the adviser, with the admin's note.
@@ -405,7 +403,7 @@ the project). Nothing is rebuilt or moved.
    renewal month.
 3. Open a renewal to update its status (Needs quote → Quoted → Contacted → Renewed/Cancelled/Lapsed)
    and leave notes for the manager or your future self.
-4. If the same client has a policy with someone else, open it from "Other policies for this client" and use
+4. To take over a policy someone else has (or one not assigned yet), find it on **All renewals** and click
    **Request transfer**. You'll get a notification when an admin approves or declines it.
 
 ---

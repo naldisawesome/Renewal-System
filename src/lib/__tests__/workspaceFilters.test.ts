@@ -25,3 +25,13 @@ describe("My renewals filters", () => {
     expect(w.AND[0].renewalDate.gte).toBeInstanceOf(Date);
   });
 });
+
+import { allRenewalsWhere } from "../renewalFilters";
+describe("advisers' All renewals", () => {
+  it("searches every renewal, not just the adviser's own", () => {
+    const w: any = allRenewalsWhere({ q: "acme", company: "CACTUS" });
+    expect(w.assignedAdviserId).toBeUndefined();
+    expect(w.company).toBe("CACTUS");
+    expect(JSON.stringify(w)).toContain("acme");
+  });
+});

@@ -1,3 +1,22 @@
+# Update 2026-12-04: advisers see all renewals, open only their own
+
+- New **All renewals** page for advisers (`/workspace/all`, in their top menu). Every renewal in Cactus and Blanket,
+  50 per page, with search, portfolio, book and month filters. Shows client, policy, renewal date, portfolio,
+  insurer, current adviser and status.
+  - Their own policies: **Open**. These are the only policies an adviser can open.
+  - Anyone else's open policy (or an unassigned one): **Request transfer**, with an optional reason. Super Admins
+    approve or decline on Transfer requests, as before. Waiting requests show "Requested <date>" with Cancel; a
+    declined request shows when, with the admin's note on hover.
+  - Finished policies (renewed, cancelled, lapsed) can't be requested.
+- Advisers can no longer open (view only) another adviser's policy, even for a client they look after. A link to
+  one takes them to All renewals with that policy searched. On their own policy, the client's other policies still
+  show who holds them, without a link.
+- Transfer requests are no longer limited to clients the adviser already looks after.
+- The "Transfer requests" feature switch covers the All renewals page too. The old view-only TransferCard is removed.
+- No database changes. Tests: 235.
+
+---
+
 # Update 2026-12-04: Party mode moves even with "Reduce motion" on
 
 - Fix: on computers with reduced animations switched on (Windows "Show animations" off, or Reduce motion on a Mac),

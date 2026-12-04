@@ -65,6 +65,15 @@ export function ownWhere(user: { id: string; role: string }): Prisma.RenewalWher
 
 /** My renewals, with its status tab, deadline filter, search, portfolio, book and month. */
 export function mineWhere(user: { id: string; role: string }, p: Params, today = nzToday()): Prisma.RenewalWhereInput {
+  return { ...ownWhere(user), ...listFilters(p, today) };
+}
+
+/** The search, portfolio, book, month and status filters, across every renewal (an adviser's All renewals). */
+export function allRenewalsWhere(p: Params, today = nzToday()): Prisma.RenewalWhereInput {
+  return listFilters(p, today);
+}
+
+function listFilters(p: Params, today: Date): Prisma.RenewalWhereInput {
   const and = [dueWhere(p.due, today), followUpWhere(p.followup, today)].filter(Boolean) as Prisma.RenewalWhereInput[];
   if (isMonthKey(p.month)) {
     const r = monthKeyToRange(p.month);
@@ -81,7 +90,6 @@ export function mineWhere(user: { id: string; role: string }, p: Params, today =
     });
   }
   return {
-    ...ownWhere(user),
     ...statusWhere(p.status),
     ...(p.company === "CACTUS" || p.company === "BLANKET" ? { company: p.company as any } : {}),
     ...(p.bookType === "RENEWALS" || p.bookType === "CONTRACT_WORKS" ? { bookType: p.bookType as any } : {}),

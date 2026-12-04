@@ -4,11 +4,11 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { featureOff } from "@/lib/featureFlags";
 import { transferRequestSchema } from "@/lib/validation";
-import { activeAdminIds, holdsSameClient } from "@/lib/transfers";
+import { activeAdminIds } from "@/lib/transfers";
 import { logRenewalHistory } from "@/lib/history";
 import { logAudit } from "@/lib/audit";
 
-/** An adviser asks for this policy to be moved to them. A Super Admin then approves or declines it. */
+/** An adviser asks for any open policy that isn't theirs to be moved to them (from All renewals). A Super Admin then approves or declines it. */
 export async function POST(req: Request, { params }: { params: { id: string } }) {
   const off = await featureOff("transfers");
   if (off) return off;
@@ -19,9 +19,6 @@ export async function POST(req: Request, { params }: { params: { id: string } })
   if (!renewal) return NextResponse.json({ error: "Renewal not found." }, { status: 404 });
   if (renewal.assignedAdviserId === session.user.id) return NextResponse.json({ error: "This policy is already yours." }, { status: 400 });
   if (["RENEWED", "CANCELLED", "LAPSED"].includes(renewal.status)) return NextResponse.json({ error: "This policy is finished, so it can't be moved." }, { status: 400 });
-  if (!(await holdsSameClient(session.user.id, renewal.clientName))) {
-    return NextResponse.json({ error: "You can only ask for policies of clients you already look after." }, { status: 403 });
-  }
   const parsed = transferRequestSchema.safeParse(await req.json().catch(() => ({})));
   if (!parsed.success) return NextResponse.json({ error: parsed.error.errors[0]?.message || "Invalid request." }, { status: 400 });
 

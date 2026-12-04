@@ -98,9 +98,9 @@ describe("asking for a transfer", () => {
     expect(db.requests[0]).toMatchObject({ renewalId: "r2", requestedById: "amy", reason: "I look after Acme", fromAdviserName: "Ben Adviser" });
     expect(db.notes.map((n) => n.userId)).toEqual(["boss"]);
   });
-  it("refuses a client the adviser doesn't look after", async () => {
+  it("lets an adviser ask for any open policy, even a client they don't look after", async () => {
     as("amy");
-    expect((await ask("r3")).status).toBe(403);
+    expect((await ask("r3")).status).toBe(200);
   });
   it("refuses underwriters, their own policy, and asking twice", async () => {
     as("uma");
